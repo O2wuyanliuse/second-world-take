@@ -373,3 +373,12 @@ ui/workspace.js
 ui/worldFiles.js
 ui/worldSeed.js
 ui/worldSession.js
+.github/ISSUE_TEMPLATE/config.yml
+.github/maintainers/guide.md
+.github/maintainers/handoff.md
+.github/maintainers/review.md
+.github/showcase/canvas.png
+.github/showcase/cover.png
+.github/showcase/route.png
+.github/showcase/year.png
+scripts/review-change.mjs
