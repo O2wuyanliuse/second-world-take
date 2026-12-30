@@ -13,6 +13,6 @@
 ## 交付前
 
 - 修改规则同步补回归与维护记录。新增运行界面文件登记 `release/ui-files.txt`，新增源码登记 `release/source-files.txt`。新增 C# 文件同时核对编译清单。
-- 按维护手册运行 `./check.ps1 -FirstUseTrial -Browser`，涉及交付时再验解包、安装与回退。最后运行 `./scripts/before-delivery.ps1`。运行受限时区分“失败”和“未测”，保留首个失败、修复及同版复验依据。
+- 按维护手册运行 `./check.ps1 -Production -Browser`，涉及交付时再验解包、安装与回退。最后运行 `./scripts/before-delivery.ps1`。运行受限时区分“失败”和“未测”，保留首个失败、修复及同版复验依据。
 - 汇报涉及的数据、联网、费用、回滚、测试证据与未决项。不要把自动检查叫作独立人工审查。公开、许可签发、版本标签、签名、发行包和外部上传分别需要权利人的明确决定。技术检查通过不会自动放行。
 - 更换模型或交接时使用[交接记录模板](.github/maintainers/handoff.md)。私人细节和本机路径只能进入本地记录。

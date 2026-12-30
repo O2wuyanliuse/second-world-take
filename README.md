@@ -72,3 +72,6 @@ SWT 由创作者主导，与 AI 协作开发。欢迎用一个虚构片段，告
 ---
 
 [从源码构建](release/开发与许可.md#build)　·　[软件与第三方组件的使用条款](release/开发与许可.md#rights)
+
+
+[GPLv3 软件许可](LICENSE.md)　·　[图稿、样本与手册](ASSETS.md)　·　[品牌使用](BRAND.md)　·　[维护公约](GOVERNANCE.md)

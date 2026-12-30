@@ -10,6 +10,7 @@ function transfer(s,action,fields={},w=s.w){
     collab:{action,ticket:s.ticket,...fields}})
 }
 function label(s){
+  if(s?.closed)return
   let title='连接当前对话'
   if(s)title=s.autoApply?'自动同步中 · 管理或关闭':'等待对话请求 · 查看或断开'
   if(s?.pending)title='有修改待核对'
@@ -31,9 +32,18 @@ async function finish(s,message){
   clearTimeout(s.timer)
   s.closed=true
   if(s.panel?.isConnected&&$('dialog').open)dismiss()
-  s.detach()
-  label(null)
-  try{await transfer(s,'disconnect',{ticket:s.initialTicket})}catch{notice('未收到断开回执，请检查同步目录。',true)}
+  $('syncLink').disabled=true
+  $('syncLabel').textContent='正在断开同步…'
+  $('syncBadge').textContent='正在断开'
+  try{
+    await transfer(s,'disconnect',{ticket:s.initialTicket})
+  }catch{
+    message='已停止接收。未确认共享状态已清除，请关闭助手并检查协作目录。'
+  }finally{
+    s.detach()
+    label(null)
+    $('syncLink').disabled=false
+  }
   if(message)notice(message,true)
 }
 function activity(s){
@@ -193,9 +203,16 @@ async function apply(s,chosen,uploads,assets,proposed,automatic=false){
     const added=s.w.graph.nodes.slice(before,before+12-s.allowed.length)
     s.allowed=s.allowed.map(old=>s.w.graph.nodes.find(n=>n.id===old.id)).concat(added)
     if(!automatic)dismiss()
-    if(added.length)s.api.fit()
+    const created=s.w.graph.nodes.length-before
+    const outside=created-added.length
+    if(created)s.api.fit()
     try {await receipt(s,true,added.map(n=>n.id),chosen.map(r=>r.ref),proposed)}
     catch {return finish(s,'修改已保存，回执未能更新，已断开。')}
+    if(outside>0){
+      s.last+='。另有 '+outside+' 张新卡已保存，超出 12 张共享上限。选中它们后重新连接即可继续修改。'
+      label(s)
+      return notice(s.last+' 本轮可撤销。',true,true)
+    }
     notice((automatic?'已自动应用 ':'已应用 ')+chosen.length+' 项 · 点「撤销」可整批撤回。',false,true)
   } finally{
     s.busy=false
@@ -313,6 +330,7 @@ export function initLiveLink(api){
     if(current&&!current.creating&&current.w?.id!==(id??undefined))finish(current,'世界已切换，对话同步已断开。')
   }
   $('syncLink').onclick=()=>{
+    if(current?.closed)return
     if(current)return connection(current)
     const w=api.current()
     const ids=w?new Set([w.view.selected,...w.view.others]):new Set()
@@ -325,7 +343,7 @@ export function initLiveLink(api){
     include.append(check,'允许对话读取这些卡片和后续新增卡片的正文')
     box.append(el('b',labelText,'setupLead'),
       el('p',allowed.length?'当前选中 · '+allowed.map(n=>n.title).join('、'):'未选择已有卡片，可以只接收新增内容。'),
-      el('small','将所选卡名、类型、彼此的关系和此后通过同步新建的卡片写入独立协作目录，最多 12 张。未选卡片、图片和旧聊天不会带出。'),include,policy.box,
+      el('small','将所选卡名、类型、彼此的关系和此后通过同步新建的卡片写入独立协作目录，最多共享 12 张。超出上限的新卡仍会保存，但不会自动共享。未选卡片、图片和旧聊天不会带出。'),include,policy.box,
       el('small','关闭开关时逐轮核对。只向可信助手开放本次目录。打开项目可能启动本机工具，不更改全局设置。断开后请妥善保管已交换的文件。'))
     const connect=button('创建协作项目',async()=>{
       if(api.current()!==w||api.session.writing)return

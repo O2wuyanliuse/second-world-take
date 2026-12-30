@@ -1,7 +1,7 @@
-param([switch]$Browser,[switch]$FirstUseTrial)
+param([switch]$Browser,[switch]$FirstUseTrial,[switch]$Production)
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
-& .\build.ps1 -SmokeBuild:$Browser -FirstUseTrial:$FirstUseTrial
+& .\build.ps1 -SmokeBuild:$Browser -FirstUseTrial:$FirstUseTrial -Production:$Production
 $maximum = 0
 foreach ($file in (Get-ChildItem src,tests,release -Filter '*.cs')) {
     $tree = [Microsoft.CodeAnalysis.CSharp.CSharpSyntaxTree]::ParseText([IO.File]::ReadAllText($file.FullName))

@@ -43,14 +43,14 @@ Select-String -Path src/*.cs -Pattern 'CheckContent|ValidateAll|sourceBlocks'
 
 ```powershell
 node tests/outline.mjs
-./build.ps1 -SmokeBuild -FirstUseTrial
+./build.ps1 -SmokeBuild -Production
 node tests/browser.mjs --organize
 ```
 
 提交审查前运行完整检查，每一步都要确认退出码。若某项受环境限制，请记录未测原因和影响范围，保留原断言。
 
 ```powershell
-./check.ps1 -Browser -FirstUseTrial
+./check.ps1 -Browser -Production
 ```
 
 涉及分发时，额外执行[打包复验](docs/maintain.md#打包复验)。涉及格式时，覆盖旧资料读取、升级中断、失败回滚、恢复及重开。不要把生成目录、依赖缓存、运行数据、未经核对的截图或本机配置放进变更。

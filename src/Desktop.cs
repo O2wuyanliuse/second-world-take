@@ -29,7 +29,12 @@ namespace Swt
             if (PracticeAgent.Start(args)) return;
             SetProcessDpiAwarenessContext(new IntPtr(-4));
             Application.EnableVisualStyles();
-#if FIRST_USE_TRIAL
+#if PRODUCTION
+            bool offline=true;
+            string root;
+            try { root=ReleaseData(AppDomain.CurrentDomain.BaseDirectory); }
+            catch(Exception ex) { Fatal(ex); return; }
+#elif FIRST_USE_TRIAL
             bool offline=true;
             string location=AppDomain.CurrentDomain.BaseDirectory;
             var program=new DirectoryInfo(location);
@@ -64,6 +69,28 @@ namespace Swt
             catch (Exception ex) { Fatal(ex); }
         }
 
+#if PRODUCTION
+        static string ReleaseData(string path)
+        {
+            var dir=new DirectoryInfo(path);
+            const string marker=".swt-managed";
+            const string identity="Second World Take managed 1";
+            var local=Path.Combine(dir.FullName,marker);
+            bool installed=dir.Name=="程序" && dir.Parent!=null && dir.Parent.Name=="Second World Take";
+            if(File.Exists(local) || (installed && File.Exists(Path.Combine(dir.Parent.FullName,marker))))
+            {
+                if(!installed || File.ReadAllText(local)!=identity ||
+                   File.ReadAllText(Path.Combine(dir.Parent.FullName,marker))!=identity)
+                    throw new IOException("请从正式安装目录的「程序」启动，勿运行历史备份中的程序。");
+                dir=dir.Parent;
+            }
+            var data=Path.Combine(dir.FullName,"作品数据");
+            if(Directory.Exists(data) && (File.GetAttributes(data)&FileAttributes.ReparsePoint)!=0)
+                throw new IOException("作品数据目录不能是链接。请保留原件并检查位置。");
+            return data;
+        }
+#endif
+
         static void Fatal(Exception ex)
         {
 #if UI_TEST || STARTUP_TEST
@@ -80,7 +107,9 @@ namespace Swt
         {
             home = root;
             bridge = new Bridge(store, this,practiceOffline:offline);
-#if PRACTICE
+#if PRODUCTION
+            Text = "Second World Take 1.0.0  /  这个世界，再来一条。";
+#elif PRACTICE
             Text = offline ? "SWT  1.0 RC12   /   默认离线模拟助手 · 实机协作需确认" : "SWT   /   真实 DSH · 隔离试用";
 #else
             Text = "SWT   /   这个世界，再来一条。";
@@ -161,7 +190,7 @@ namespace Swt
                         e.ProcessFailedKind == CoreWebView2ProcessFailedKind.BrowserProcessExited)
                         Unavailable(view, e.ProcessFailedKind.ToString());
                 };
-#if FIRST_USE_TRIAL
+#if FIRST_USE_TRIAL || PRODUCTION
                 await core.AddScriptToExecuteOnDocumentCreatedAsync(
                     "document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.offlineMark').forEach(e=>e.hidden=false))");
                 if (!Active(view)) return;

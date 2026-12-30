@@ -382,3 +382,10 @@ ui/worldSession.js
 .github/showcase/route.png
 .github/showcase/year.png
 scripts/review-change.mjs
+COPYING
+LICENSE.md
+BRAND.md
+GOVERNANCE.md
+ASSETS.md
+src/ProductVersion.cs
+release/source.ps1

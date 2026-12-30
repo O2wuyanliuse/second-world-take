@@ -43,18 +43,18 @@ node tests/repository.mjs
 ```powershell
 $ErrorActionPreference = 'Stop'
 $env:NODE_PATH = (Resolve-Path 'deps/test/node_modules').Path
-./check.ps1 -FirstUseTrial -Browser
-./package.ps1 -FirstUseTrial -ReleaseFiles -Archive local-review.zip
+./check.ps1 -Production -Browser
+./package.ps1 -Production -ReleaseFiles -Archive local-review.zip
 Expand-Archive -LiteralPath dist/local-review.zip -DestinationPath build/unpacked
 node tests/browser.mjs --packaged
 if ($LASTEXITCODE) { throw '解包复验失败' }
 ./scripts/before-delivery.ps1
 ```
 
-- 快速定位用 `node tests/browser.mjs --sync` 和 `--auto-sync` 等对应专项，需先执行 `./build.ps1 -SmokeBuild -FirstUseTrial`。完整清单以 `tests/browserSuites.ps1` 为准。
+- 快速定位用 `node tests/browser.mjs --sync` 和 `--auto-sync` 等对应专项，需先执行 `./build.ps1 -SmokeBuild -Production`。完整清单以 `tests/browserSuites.ps1` 为准。
 - 分组复验时使用同一份源码、独立数据目录、各组原始日志和 `build/routes.log`。每行记录「模式 退出码 PASS行数」。运行 `./scripts/before-delivery.ps1 -Candidate -Evidence $roots` 校验每组源码字节与所有必测模式。不要拼接不同版本的成绩。
-- 需要升级验证时，把上个已核对的便携包路径赋给 `$previous`，用 `./release/build-installer.ps1 -Archive dist/local-review.zip -Previous $previous` 在全新目录演练，记录安装、占用、损坏包拒绝、回退、重装和样本恢复。
-- 构建脚本生成的是候选。最终版要重新核对产品名、数据目录、许可、安装路径、签名决定和校验值，不能只改文件名。
+- 需要升级验证时，把上个已核对的便携包路径赋给 `$previous`，用 `./release/build-installer.ps1 -Production -Archive dist/local-review.zip -Previous $previous` 在全新目录演练，记录安装、占用、损坏包拒绝、回退、重装和样本恢复。
+- 正式模式构建后仍需明确放行。最终版要重新核对产品名、数据目录、许可、安装路径、签名决定和校验值，不能只改文件名。
 
 ## 五、如果出错
 

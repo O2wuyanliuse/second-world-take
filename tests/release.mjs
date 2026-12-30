@@ -13,6 +13,9 @@ function audit() {
   const expected=new Map(listing.map(([digest,file])=>[file,digest]))
   const entries=readdirSync(base,{recursive:true,withFileTypes:true}).filter(e=>e.isFile())
   assert.equal(entries.length,expected.size)
+  for (const doc of ['COPYING','LICENSE.md','ASSETS.md','BRAND.md','GOVERNANCE.md']){
+    assert.equal(expected.get('SWT/'+doc),sha(readFileSync(doc)),doc)
+  }
   let bytes=0
   for(const item of entries) {
     const path=(item.parentPath+'/'+item.name).replaceAll('\\','/').replace(/^\.\//,'')

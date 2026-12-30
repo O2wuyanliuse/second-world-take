@@ -138,7 +138,23 @@ async function switches(p,dir,s,client,calls){
   await client.stop(fence+'swt\n'+JSON.stringify({ticket:c.ticket,append:[{target:'N1',text:'来自本轮明确提交。'}]})+'\n'+fence)
   await waitFor(dir,r=>r.previous===c.ticket&&r.status==='已应用')
   assert.equal(calls.filter(x=>x==='change').length,changes+1)
+  // Hold the disconnect in transit. The UI must not advertise completion early.
+  await p.evaluate(()=>{
+    const send=window.request
+    window.request=async payload=>{
+      if(payload.collab?.action==='disconnect'){
+        window.request=send
+        await new Promise(resolve=>{window.finishTestDisconnect=resolve})
+      }
+      return send(payload)
+    }
+  })
   await p.click('#home')
+  await p.waitForFunction(()=>!!window.finishTestDisconnect)
+  assert.equal(await p.isVisible('#syncBadge'),true)
+  assert.equal(await p.innerText('#syncBadge'),'正在断开')
+  assert.equal(await p.isDisabled('#syncLink'),true)
+  await p.evaluate(()=>window.finishTestDisconnect())
   await p.waitForSelector('#syncBadge',{state:'hidden'})
   assert.ok((await client.call('swt_state')).isError)
   assert.ok(!existsSync(stateFile))
@@ -162,6 +178,30 @@ export async function autoSync(p,calls,replies){
     console.log('PASS missing image, unauthorized target, no partial save, manual rejection')
     await switches(p,dir,b,client,calls)
     console.log('PASS live switch, forged state cannot authorize, Stop, home disconnect and reset')
+  }catch(e){await shot(p,'failure');throw e}
+  finally{client?.close()}
+  await overLimit(p,calls,replies)
+}
+
+async function overLimit(p,calls,replies){
+  p.setDefaultTimeout(11000)
+  await p.setViewportSize({width:1000,height:700})
+  let client
+  try{
+    const dir=await start(p)
+    client=await peer(dir)
+    const a=await client.read()
+    const cards=Array.from({length:13},(_,i)=>({id:'C'+(i+1),kind:'人物',title:'港口灯手第'+(i+1)+'位'}))
+    assert.equal((await client.call('swt_create_world',{ticket:a.ticket,world:'十三人',cards})).isError,false)
+    const b=await waitFor(dir,r=>r.previous===a.ticket&&r.status==='已应用')
+    const count=replies.get('change').graph.nodes.length
+    console.log('committed',count,'receipt',b.applied.length,'last card included',b.schema.includes('港口灯手第13位'))
+    assert.equal(count,13);assert.equal(b.applied.length,13)
+    assert.ok(b.schema.includes('港口灯手第12位'))
+    assert.ok(!b.schema.includes('港口灯手第13位'))
+    await p.locator('.collab').getByText(/另有 1 张新卡已保存/).waitFor()
+    console.log('PASS 13 saved, 12 visible on followup, limit explained')
+    await click(p,'断开同步')
   }catch(e){await shot(p,'failure');throw e}
   finally{client?.close()}
 }

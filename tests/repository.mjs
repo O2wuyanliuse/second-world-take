@@ -16,7 +16,7 @@ assert.deepEqual(listed(ui), listed(readdirSync('ui')), 'UI files must exactly m
 assert.deepEqual(listed(ui.map(p => 'ui/'+p)), listed(manifest.filter(p => p.startsWith('ui/'))))
 const root = /^(\.editorconfig|\.gitattributes|\.gitignore|README\.md|AGENTS\.md|CONTRIBUTING\.md|SECURITY\.md|(?:check|build|package)\.ps1)$/
 const folders = /^(src|tests|ui|scripts|release|\.github)\/[\p{L}\d._/-]+\.(?:cs|ps1|m?js|css|html|svg|png|md|txt|yml|sql|b64|json)$/u
-const extra = new Set(['assets/swt.ico','docs/maintain.md','docs/pdfjs.sha256','docs/YamlDotNet-LICENSE.txt'])
+const extra = new Set(['COPYING','LICENSE.md','BRAND.md','GOVERNANCE.md','ASSETS.md','assets/swt.ico','docs/maintain.md','docs/pdfjs.sha256','docs/YamlDotNet-LICENSE.txt'])
 const privateMarker = /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[a-zA-Z0-9]{32,}|github_pat_[\w]{30,}|https?:\/\/[^/\s:]+:[^\s/@]+@/i
 const homePath = /[a-z]:[\\/]+Users[\\/]+/i
 
@@ -48,6 +48,10 @@ function checkFile(file) {
 }
 
 for (const file of manifest) checkFile(file)
+for (const file of ["COPYING","LICENSE.md","BRAND.md","GOVERNANCE.md","ASSETS.md"]) assert.ok(source.has(file))
+assert.match(read('COPYING'),/Version 3, 29 June 2007/)
+assert.match(read('LICENSE.md'),/GPL-3.0-only/)
+for (const f of ['BRAND.md','GOVERNANCE.md','ASSETS.md']) assert.doesNotMatch(read(f),/未生效|审阅稿/)
 for (const dir of ['ui','src','tests','scripts','release','assets','.github']) {
   for (const file of readdirSync(dir,{recursive:true,withFileTypes:true})) {
     if (file.isDirectory()) continue

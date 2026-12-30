@@ -1,4 +1,4 @@
-param([switch]$TestOnly, [switch]$SmokeBuild, [switch]$Capacity, [switch]$DshProbeBuild, [switch]$FirstUseTrial)
+param([switch]$TestOnly, [switch]$SmokeBuild, [switch]$Capacity, [switch]$DshProbeBuild, [switch]$FirstUseTrial,[switch]$Production)
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
@@ -53,9 +53,11 @@ foreach ($part in 'Core','WinForms') {
 }
 Copy-Item -LiteralPath 'deps\sdk\runtimes\win-x64\native\WebView2Loader.dll' -Destination $out
 Copy-Item -LiteralPath 'deps\sdk\LICENSE.txt','deps\sdk\NOTICE.txt' -Destination $out
+if ($FirstUseTrial -and $Production) { throw '正式和试用不可同时选择。' }
 $trialFlags = @()
+if ($Production) { $trialFlags += '/define:PRACTICE,PRODUCTION' }
 if ($FirstUseTrial) { $trialFlags += '/define:PRACTICE,FIRST_USE_TRIAL' }
-& $compiler @common @refs @trialFlags /target:winexe /optimize+ /out:dist\SWT\SWT.exe /win32icon:assets\swt.ico @core src\Desktop.cs src\Bridge.cs
+& $compiler @common @refs @trialFlags /target:winexe /optimize+ /out:dist\SWT\SWT.exe src\ProductVersion.cs /win32icon:assets\swt.ico @core src\Desktop.cs src\Bridge.cs
 if ($LASTEXITCODE) { throw 'Desktop build failed' }
 $ui = Get-Content release/ui-files.txt
 if ($ui -notmatch '^[a-zA-Z0-9][a-zA-Z0-9._-]*$') { throw 'Unexpected UI manifest path' }

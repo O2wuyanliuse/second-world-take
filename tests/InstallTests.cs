@@ -20,6 +20,11 @@ namespace Swt.Tests
         static void Main(string[] args)
         {
             var root=Directory.CreateDirectory(Path.Combine("build","install-"+Guid.NewGuid())).FullName;
+#if PRODUCTION
+            var legacy=Directory.CreateDirectory(Path.Combine(root,"SWT-本地候选","首用试用数据")).FullName;
+            string witness=Path.Combine(legacy,"do-not-touch");
+            File.WriteAllText(witness,"isolated");
+#endif
             Update(root,args[0]);
             var first=Read(root,Versions.Active);
             string folder=Path.Combine(root,Versions.Product,Versions.Data);
@@ -72,6 +77,11 @@ namespace Swt.Tests
                 }
                 Console.WriteLine("PASS all three packaged fictional worlds independently restored with history");
             }
+#if PRODUCTION
+            if(File.ReadAllText(witness)!="isolated" || Directory.Exists(Path.Combine(installed,"作品数据")))
+                throw new Exception("Unexpected data location");
+            Console.WriteLine("PASS stable data separation and RC directory preserved");
+#endif
             Console.WriteLine("PASS T50 install, busy lock, broken ZIP, update, rollback twice, detach, reinstall, database and backup restore");
         }
     }

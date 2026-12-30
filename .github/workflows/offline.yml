@@ -23,8 +23,8 @@ jobs:
       - name: Check local-only behavior and unpacked payload
         run: |
           $env:NODE_PATH = (Resolve-Path 'deps/test/node_modules').Path
-          ./check.ps1 -FirstUseTrial -Browser
-          ./package.ps1 -FirstUseTrial -ReleaseFiles -Archive ci.zip
+          ./check.ps1 -Production -Browser
+          ./package.ps1 -Production -ReleaseFiles -Archive ci.zip
           Expand-Archive -LiteralPath dist/ci.zip -DestinationPath build/unpacked
           node tests/browser.mjs --packaged
           if ($LASTEXITCODE) { throw 'Unpacked build failed' }

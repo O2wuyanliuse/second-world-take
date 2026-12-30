@@ -1,5 +1,5 @@
 # Run after build.ps1. Only whitelisted desktop files may enter this archive.
-param([string]$Archive = 'SWT-v1.0-RC12-win-x64.zip', [switch]$FirstUseTrial,[switch]$ReleaseFiles)
+param([string]$Archive = 'SWT-v1.0.0-win-x64.zip', [switch]$FirstUseTrial,[switch]$ReleaseFiles,[switch]$Production)
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 # Check the compiled entry point, including when a later build replaced the executable.
@@ -9,6 +9,9 @@ if ($Archive -notmatch '^[\p{L}\p{N}._-]+\.zip$') { throw '需要简单的 ZIP �
 if (!$FirstUseTrial -and $isolated) { throw '隔离程序需要 -FirstUseTrial。' }
 if ($FirstUseTrial -and !$isolated) { throw '请先用 build.ps1 -FirstUseTrial 编译隔离版。' }
 if (!$FirstUseTrial -and $Archive -match 'isolated|隔离|首用') { throw '请使用 -FirstUseTrial 核对试用程序。' }
+if ($Production -eq $FirstUseTrial) { throw '请选择一种构建模式。' }
+if ($Production -and (!$ReleaseFiles -or !(Test-SwtProductionProgram ([IO.File]::ReadAllBytes((Resolve-Path 'dist/SWT/SWT.exe')))))) {throw '正式版需要完整的正式构建'}
+if ($FirstUseTrial -and $Archive -eq 'SWT-v1.0.0-win-x64.zip'){throw '测试包请使用不同文件名。'}
 $files = @(
     'YamlDotNet.dll','YamlDotNet-LICENSE.txt',
     'SWT.exe','Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll',
@@ -31,7 +34,7 @@ foreach ($line in Get-Content docs/pdfjs.sha256) {
     $files += $name
 }
 if ($ReleaseFiles) {
-    if (!$FirstUseTrial) {throw '候选版仅允许隔离程序。'}
+
     $extras=@{
         '使用与恢复.md'='release/使用与恢复.md'
         '开发与许可.md'='release/开发与许可.md'
@@ -39,6 +42,8 @@ if ($ReleaseFiles) {
         '样本/鸣潮港.swt'='build/鸣潮港.swt'
         '样本/群岛夜航.swt'='build/群岛夜航.swt'
     }
+    foreach($doc in 'COPYING','LICENSE.md','ASSETS.md','BRAND.md','GOVERNANCE.md'){ $extras[$doc]=$doc }
+    if((Get-FileHash COPYING).Hash -ne '3972DC9744F6499F0F9B2DBF76696F2AE7AD8AF9B23DDE66D6AF86C9DFB36986'){throw 'GPL text changed'}
     $hashes=Get-Content -LiteralPath build/fiction.json -Raw | ConvertFrom-Json -AsHashtable
     $hashes+=Get-Content -LiteralPath build/atlas-fiction.json -Raw | ConvertFrom-Json -AsHashtable
     New-Item -ItemType Directory -Force dist/SWT/样本 | Out-Null

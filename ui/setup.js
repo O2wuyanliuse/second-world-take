@@ -39,7 +39,7 @@ export function environment(info) {
   const platform = info?.windows64 === true ? 'Windows x64' : '系统待核对'
   const folder = places[typeof info?.location === 'string' && Object.hasOwn(places,info.location) ? info.location : 'folder']
   const format = info?.format === 23 ? ' · 格式 23' : ''
-  return [platform,'SWT v1.0 RC12'+format,folder].join(' · ')
+  return [platform,'SWT v1.0.0'+format,folder].join(' · ')
 }
 
 export function versionLabel(raw) {

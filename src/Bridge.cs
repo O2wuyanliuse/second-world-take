@@ -203,7 +203,7 @@ namespace Swt
             var stages=new[]{"环境检查","打开","编辑","导入","备份","导出","地图","助手"};
             if (Array.IndexOf(stages,stage)<0) throw new InvalidDataException("请选择诊断步骤。");
             return Json.Write(new {
-                app="SWT 1.0 RC12", format=WorldStore.Format, x64=Environment.Is64BitProcess,
+                app="SWT 1.0.0", format=WorldStore.Format, x64=Environment.Is64BitProcess,
                 assistant=dsh.Simulated ? "模拟" : "可选", stage
             });
         }

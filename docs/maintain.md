@@ -1,6 +1,6 @@
 # SWT 维护索引
 
-从用户动作查实现。路径以源码根目录为准。表中 `--organize` 等参数用于浏览器专项，每次运行一个，例如 `node tests/browser.mjs --organize`。独立规则测试直接运行，例如 `node tests/outline.mjs`。浏览器测试需要先运行 `./build.ps1 -SmokeBuild -FirstUseTrial`。环境准备见[贡献指南](../CONTRIBUTING.md)。
+从用户动作查实现。路径以源码根目录为准。表中 `--organize` 等参数用于浏览器专项，每次运行一个，例如 `node tests/browser.mjs --organize`。独立规则测试直接运行，例如 `node tests/outline.mjs`。浏览器测试需要先运行 `./build.ps1 -SmokeBuild -Production`。环境准备见[贡献指南](../CONTRIBUTING.md)。
 
 ## 本机助手与会话工具
 
@@ -108,10 +108,10 @@ RC12 在 ui/liveLink.js 管理本次自动写入授权，默认关闭。src/Sync
 在全新的可写目录操作。准备[固定版本的依赖](../release/开发与许可.md)，依次执行并核对退出码。归档名和解包目录必须未被占用。
 
 ```powershell
-./build.ps1 -SmokeBuild -FirstUseTrial
+./build.ps1 -SmokeBuild -Production
 node tests/browser.mjs --journey
 node tests/browser.mjs --roads
-./package.ps1 -FirstUseTrial -ReleaseFiles -Archive swt-check.zip
+./package.ps1 -Production -ReleaseFiles -Archive swt-check.zip
 Expand-Archive -LiteralPath dist/swt-check.zip -DestinationPath build/unpacked
 node tests/browser.mjs --packaged
 ```

@@ -129,7 +129,10 @@ namespace Swt
             if(folder==null || (input.ticket!=ticket &&
                 !(input.action=="disconnect" && input.ticket==initialTicket)))
                 throw new InvalidDataException("请重新连接创作会话。");
-            if(input.action=="disconnect"){Dispose();return true;}
+            if(input.action=="disconnect"){
+                if(!Disconnect())throw new InvalidDataException("已停止接收，请检查协作目录中的共享状态。");
+                return true;
+            }
             if(UnixNow>=until){Dispose();throw new InvalidDataException("本次连接已到期。");}
             CheckDir(folder);
             if(input.action=="refresh" && world!=null && world==id && rev>revision)
@@ -276,15 +279,19 @@ namespace Swt
             return true;
         }
 
-        public void Dispose()
+        public void Dispose() { Disconnect(); }
+
+        bool Disconnect()
         {
-            if(folder==null)return;
+            if(folder==null)return true;
+            bool cleared=true;
             try{
                 CheckDir(folder);
                 File.Delete(Path.Combine(folder,"swt-state.json"));
-            } catch(Exception){ /* No active listener after disposal. A remaining state file expires. */ }
+            } catch(Exception){ cleared=false; }
             folder=ticket=world=initialTicket=null;
             autoApply=held=false;
+            return cleared;
         }
     }
 }
