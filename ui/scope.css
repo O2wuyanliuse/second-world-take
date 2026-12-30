@@ -1,0 +1,52 @@
+.scopeEditor {border-top:1px solid #3d4949}
+.scopeGrid,.scopeYears,.scopePair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.scopeYears {grid-template-columns:2fr 1fr 1fr;margin-top:10px}
+#fields .scopeEditor :is(input,select) {padding:6px 9px}
+#fields .scopeEditor label {font-size:13px;min-width:0}
+#fields .scopeEditor label:has([type=checkbox]) {display:flex;align-items:center;cursor:pointer}
+.scopeEditor input[type=checkbox] {width:16px;height:16px;accent-color:var(--accent)}
+.scopeHint {display:block;max-height:66px;overflow:auto;overflow-wrap:anywhere}
+#form:has(.workPanel) footer .scopeHint[data-kind=conflict] {color:#ffcd8e}
+#form:has(.workPanel) footer .scopeHint[data-kind=invalid] {color:#ffaf9e}
+#form:has(.workPanel) footer .scopeHint[data-kind=""] {display:none}
+#fields .workHead .scopeCheck {margin-left:0;color:var(--accent)}
+#fields .workHead .scopeCheck[data-alert=true],.scopeHint[data-kind=conflict] {color:#ffcd8e;background:#e6ab5312}
+.scopeReport,.scopeFact {display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+.scopeIssue {padding:14px;background:#181d21;border:1px solid #364244;border-radius:12px}
+.scopeIssue strong {color:#a2dfcb;margin-right:14px}
+.scopeIssue[data-kind=conflict] strong {color:#ffd098}
+.scopeIssue[data-kind=unknown] strong {color:#b7cdf7}
+.scopePair {margin-top:11px}
+.scopeFact {background:#242b30;padding:13px;border-radius:9px;align-content:start}
+.scopeFact:only-child {grid-column:1/-1}
+#fields .scopeFact p {line-height:1.6;user-select:text}
+#fields .scopeFact button {justify-self:start;color:var(--accent);font-size:13px;padding:5px 9px}
+.scopeSummary {line-height:1.65}
+@media(max-width:960px) {
+  #fields .workHead {gap:5px}
+  #fields .workHead button {padding-inline:7px}
+  .scopeIssue,.scopeFact {padding:10px}
+}
+
+#dialog:has(.portablePanel) {width:min(750px,96vw);max-height:94vh;padding:18px 22px}
+#form:has(.portablePanel) {display:flex;flex-direction:column;max-height:calc(94vh - 42px)}
+#fields:has(.portablePanel) {min-height:0;overflow:auto;display:block}
+#form:has(.portablePanel) footer button:first-of-type {color:var(--accent);background:#24423e}
+#form:has(.portablePanel) footer small {margin-right:auto;color:var(--accent)}
+.portablePanel,.portableReport,.portableChange,.portableMissing {display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.portablePanel small {color:#b8c5cb;font-size:13px}
+.portableStats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.portableStat {border:1px solid #364244;background:#181d21;border-radius:11px;padding:11px;display:grid;gap:4px}
+.portableStat strong {font-size:22px;color:var(--accent);font-variant-numeric:tabular-nums}
+.portableChange,.portableMissing {padding:12px 15px;background:#1b2e2c;border-radius:10px;gap:5px}
+.portableChange b {color:#b2e8da}
+.portableMissing {background:#342921;color:#ffcd8e}
+.portableTools {display:flex;align-items:center;gap:8px}
+#fields .portableTools button {color:var(--accent)}
+#fields .portablePanel p {line-height:1.6}
+@media(max-height:660px) {
+  .portablePanel,.portableReport {gap:6px}
+  .portableStat,.portableChange {padding:7px}
+  .portableStat strong {font-size:18px}
+  #form:has(.portablePanel) :is(footer,#fields) {margin-top:8px}
+}

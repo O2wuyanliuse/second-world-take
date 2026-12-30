@@ -1,0 +1,249 @@
+/* Keep the launcher, context tools and the time ruler independent of the canvas transform. */
+#assistHub {margin-left:auto;flex:none;gap:8px;background:#94e0cc;color:#102720;font-weight:600;padding:7px 14px}
+#assistHub::after {content:'';width:6px;height:6px;border-right:1.5px solid;border-bottom:1.5px solid;
+  transform:translateY(-2px) rotate(45deg);margin-left:3px}
+#assistHub[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
+#assistHub:hover {background:#b3f3df}
+#aiCount,#assistMenu #roundtrip[data-pending]:not([data-pending=""])::after {
+  padding:0 6px;border-radius:14px;background:#244c46;color:#c2faed;font:600 12px/20px system-ui}
+#assistMenu #roundtrip[data-pending]:not([data-pending=""])::after {content:attr(data-pending)}
+#assistMenu {position:fixed;inset:49px 12px auto auto;margin:0;width:min(390px,95vw);max-height:calc(100vh - 58px);
+  background:#1d2024;border:1px solid #394448;color:#eef4f4;border-radius:17px;padding:14px;box-shadow:0 24px 60px #0009}
+.aiTop {display:flex;align-items:center;justify-content:space-between;padding:0 4px 6px;font-size:17px}
+#assistMenu #assistantSetup {font-size:13px;color:var(--accent);padding:6px 9px}
+#aiScope {padding:0 5px 10px;color:#adbdbf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.aiTasks {border-block:1px solid #354044;padding:6px 0;margin-bottom:11px}
+#assistMenu .aiTasks button {display:flex;justify-content:flex-start;text-align:left;gap:13px;background:none;
+  padding:11px 10px;color:#e3eded;font-size:14px;width:100%;white-space:normal}
+#assistMenu .aiTasks button:hover:enabled,#assistMenu .aiTasks button:focus-visible {background:#2b3b39}
+.aiTasks .icon {color:var(--accent);align-self:flex-start;margin-top:3px}
+.aiTasks span {display:grid;flex:1;gap:2px}
+.aiTasks small,.aiBoundary {font-weight:400;color:#afbbc3}
+.aiBoundary {display:block;padding-inline:5px}
+#app:has(#library:not([hidden])) #assistHub {margin-left:auto}
+#toolbar #timeline[aria-expanded=true] {background:#213c37;color:var(--accent)}
+#toolbar #timeline {display:inline-flex}
+#linkHelp {display:flex;align-items:center;gap:12px;top:66px;left:50%;transform:translateX(-50%);padding:5px 6px 5px 14px;max-width:60%;z-index:6}
+#linkStep {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#cancelLink {flex:none;color:var(--accent)}
+#linkHelp:not([hidden]) + #selection {display:none}
+#context {width:max-content;max-width:min(330px,88vw);padding:6px;scrollbar-width:thin;overscroll-behavior:contain}
+#context.twoColumns {grid-template-columns:repeat(2,minmax(0,1fr));width:min(326px,90vw);column-gap:4px}
+#context.twoColumns :is(.contextCue,.danger) {grid-column:1/-1}
+#context.twoColumns button {white-space:normal;text-align:left}
+#context.twoColumns .menuBreak {margin:0;padding-top:5px;border-top:none}
+#context button {font-size:13px;min-height:31px;padding:5px 12px}
+#context .menuBreak {border-top:1px solid #414649;margin-top:4px;border-radius:0;padding-top:8px}
+#context .contextCue {font-size:12px}
+#dragLabel {position:fixed;background:#20463e;border:1px solid var(--accent);border-radius:9px;z-index:12;
+  color:#e1fff4;pointer-events:none;padding:7px 12px;max-width:45vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#inspector .objectActions {flex-wrap:wrap;gap:3px;padding:6px}
+#inspector .objectActions button {padding:6px 7px;font-size:13px}
+#inspector .objectActions .evEntry {min-width:80px;text-align:center}
+#inspector.narrow .objectActions {gap:5px}
+#inspector.narrow .objectActions .evEntry {flex:1 0 90px}
+#inspector.narrow .objectActions button:last-child {margin-left:0}
+#inspector.narrow .objectActions button {font-size:12px;padding:4px 5px}
+#inspector .branchChoice {display:flex;align-items:center;gap:10px;line-height:1.5}
+#inspector .branchChoice button {flex:none;border:1px solid var(--accent);padding:6px 9px}
+#inspector .whenAction {color:var(--accent);padding:4px 0;font-size:13px}
+.yearOverview>*+* {margin-top:8px}
+.objectMeta span:last-child {flex-shrink:0;max-width:54%}
+#dialog:has(.simpleLink) {width:min(506px,94vw)}
+#fields .simpleLink {display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.linkPreview {display:flex;justify-content:center;gap:12px;padding:16px 12px;border-radius:10px;
+ align-items:center;background:#172422;color:#eef5f3;font-size:15px;overflow-wrap:anywhere}
+.linkPreview span {min-width:0;max-height:68px;overflow:auto;text-align:center}
+.linkPreview i,.linkPreview b {color:var(--accent);font-style:normal}
+.linkPreview b {max-width:38%;max-height:68px;overflow:auto}
+#fields .linkNote {color:#d7c597;font-size:13px;white-space:pre-line}
+.linkPresets,.periodFields,.eventPair {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.linkPresets small {grid-column:1/-1}
+.linkPresets small:empty {display:none}
+.linkYears {display:grid;gap:9px}
+#fields:has(.simpleLink) .inputPanel {border-top:1px solid #40454c;padding-top:13px;margin-top:3px}
+/* Short windows place the zoom controls in the dock's final row. Both share its left edge. */
+#editor {
+  --dock-width:1110px;
+  --dock-inset:116px;
+  --dock-left:max(var(--dock-inset),calc((100% - var(--dock-width))/2));
+}
+#timeDock {position:absolute;z-index:3;bottom:13px;left:var(--dock-left);right:16px;max-width:var(--dock-width);
+ border-radius:16px;background:#191f22fa;border:1px solid #425356;padding:10px 18px;box-shadow:0 8px 30px #0005}
+#editor:has(#timeDock:not([hidden])) #compose {visibility:hidden}
+#editor:has(#timeDock:not([hidden])) .zoom {bottom:190px}
+#editor:has(#timeDock:not([hidden])) #impactReturn {bottom:242px}
+#editor:has(#timeDock:not([hidden])) #near {bottom:240px}
+#editor:has(#timeDock:not([hidden])) #sidebar {bottom:190px}
+#editor:has(#timeDock:not([hidden])) .rail {top:38%}
+#editor:has(#timeDock:not([hidden])) #hint {top:32%}
+.timeHead,.yearItems,.yearTicks,.eventRow {display:flex;align-items:center;gap:6px}
+.timeHead .clockName {color:var(--accent)!important;max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.clockPanel select,.clockPanel input {width:100%;min-width:0}
+.clockPanel label {min-width:0}
+.clockPanel p {line-height:1.7;white-space:pre-line;margin:0}
+.traceView {display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.traceView div {background:#182a29;border-radius:10px;display:grid;align-content:start;gap:6px;padding:10px;overflow-wrap:anywhere}
+.timeHead b {color:var(--accent);white-space:nowrap}
+#timeDock button {padding:5px 9px;font-size:13px;border-radius:7px}
+#timeDock button:not(.primary) {color:#d6e1e3;background:#ffffff07}
+#timeDock button:not(.primary):hover {color:var(--accent);background:#ffffff12}
+.timeHead input {padding:4px 6px;border-color:#435252;width:87px;text-align:center;font-variant-numeric:tabular-nums}
+.timeReadout {padding-left:8px;min-width:0;flex:1;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;color:#afc4c4}
+.yearTrack {position:relative;height:44px;margin:2px 6px 0}
+.yearTrack input[type=range],.mapTime input[type=range] {padding:0!important;accent-color:var(--accent);cursor:ew-resize;
+  background:transparent;outline-offset:3px;min-height:16px;border:0;margin:0}
+.yearTrack input {position:absolute;bottom:0;width:100%;height:22px}
+.yearMarks {position:absolute;bottom:16px;left:7px;right:7px;height:24px;pointer-events:none}
+#timeDock .yearMarks .yearMark {position:absolute;transform:translateX(-50%);height:24px;width:18px;padding:0;
+  background:none;pointer-events:auto}
+.yearMark:before {content:'';background:#f2c27c;width:9px;height:9px;transform:rotate(45deg);border-radius:1px}
+.yearMark.here:before,.yearMark:hover:before {background:#a3fbe4;box-shadow:0 0 0 4px #8cddc92b}
+.yearTicks {justify-content:space-between;font-size:12px;color:#afc1c6;font-variant-numeric:tabular-nums}
+.yearItems {margin-top:6px;min-height:34px;overflow-x:auto;scrollbar-width:thin}
+.yearItems small {color:#bdcaca;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#timeDock .yearItems .eventChip {background:#204039;color:var(--accent)}
+.yearItems .allYears {margin-left:auto}
+#plane .node.outOfYear {opacity:.27}
+#plane .node.outOfYear:is(.chosen,:hover) {opacity:.72;border-style:dashed}
+#plane .node.eventNow {border-color:#f3c682;box-shadow:0 0 0 3px #efb76730}
+#edges .outOfYear {visibility:hidden}
+#plane.viewYear :is(#inputPaths,#branchPaths,.derived,.derivedTag,.derivedHit) {visibility:hidden}
+#dialog:has(.eventForm,.eventList) {width:min(600px,95vw);max-height:95vh}
+#form:has(.eventForm,.eventList,.timePanel) {display:flex;flex-direction:column;max-height:calc(95vh - 50px)}
+#fields:has(.eventForm,.eventList,.timePanel) {overflow:auto;grid-template-columns:minmax(0,1fr);padding-right:4px}
+.eventForm,.eventList {display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.eventPair {grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+#fields .eventForm textarea {height:82px;min-height:64px}
+#fields .eventForm input,#fields .eventForm select {padding:7px 10px}
+.eventPreview {white-space:pre-line;overflow-wrap:anywhere;line-height:1.8;color:#bfebdf;background:#192927;
+  border-left:3px solid var(--accent);padding:9px 14px;font-size:13px}
+.eventExtra summary,.eventList summary,.mapVersions summary,.mapSettings summary {cursor:pointer;color:var(--accent)}
+.eventExtra[open]>*+* {margin-top:8px}
+.eventBoard .mapCanvas {height:230px}
+.eventRow {border-bottom:1px solid #34383d;padding:6px 0}
+.eventRow button:first-child {flex:1;text-align:left}
+#fields .eventRow button:last-child {color:var(--accent)}
+.eventList details button {width:100%;margin-top:4px;text-align:left}
+#fields .timePlan input {width:17px}
+.timePlan small {white-space:pre-line}
+.mapViewport {display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px;min-width:0}
+.mapTime {align-items:center;flex-wrap:nowrap;color:var(--accent)}
+.mapTime input {flex:1}
+.mapTime b {font-size:13px;white-space:nowrap}
+#fields .mapVersions {position:relative}
+#fields .mapVersions>.mapRow {position:absolute;top:100%;right:0;width:280px;padding:12px;background:#242a2e;
+  border:1px solid #475556;z-index:2;border-radius:12px;box-shadow:0 10px 32px #0009}
+#fields .mapVersions label {flex-basis:100%}
+#fields .mapSettings[open]>*+* {margin-top:9px}
+#fields .mapSettings .mapLayers button {padding:4px 7px}
+#fields .mapDock .mapRow {align-items:end}
+#fields .mapDock .mapRow label {min-width:0}
+#fields .mapPanel>.mapRow {align-items:center}
+@media(max-width:1060px) {
+  #toolbar button {padding-inline:6px}
+  #toolbar #worldName {max-width:14vw}
+  #timeDock {padding:9px 12px}
+  .timeHead {gap:4px}
+  #timeDock button {padding-inline:7px}
+  #fields .mapPanel button {padding:5px 8px}
+}
+@media(max-width:960px) {
+  #editor {--dock-inset:65px}
+  #timeDock {right:10px}
+}
+@media(max-height:660px) {
+  #editor:has(#timeDock:not([hidden])) .zoom {z-index:4;bottom:12px;right:auto;left:calc(var(--dock-left) + 14px);
+    height:34px;padding:0 3px;border-radius:9px;box-shadow:none}
+  #timeDock .yearItems {margin-left:130px}
+  #timeDock .yearItems button {flex:none}
+  #timeDock .yearItems small {flex-shrink:0;max-width:38%}
+  #editor:has(#timeDock:not([hidden])) #inspector:not(.expanded) .inspectorBody {padding:7px 10px}
+  #editor:has(#timeDock:not([hidden])) #inspector:not(.expanded) .objectSummary p {-webkit-line-clamp:1}
+  #editor:has(#timeDock:not([hidden])) #inspector:not(.expanded) .inspectorHeading {padding:5px 9px}
+  #editor:has(#timeDock:not([hidden])) #inspector .objectActions {padding-block:3px}
+  #inspector .yearOverview>*+* {margin-top:4px}
+  #timeDock {bottom:5px;padding-block:6px}
+  #editor:has(#timeDock:not([hidden])) .rail {top:34%;gap:1px}
+  #editor:has(#timeDock:not([hidden])) .rail button {padding:8px}
+  .yearTrack {height:38px}
+  #fields .mapBody {height:calc(100vh - 268px);min-height:220px}
+  #fields .mapPanel>.mapRow {gap:2px}
+  #fields .mapPanel button {padding:4px 7px}
+}
+
+#timeDock .yearMarks .yearMark {display:flex;align-items:center}
+.markText {position:absolute;left:18px;white-space:nowrap;color:#e8cca1;max-width:104px;overflow:hidden;text-overflow:ellipsis;
+  font-size:12px;pointer-events:none;text-align:left}
+.yearMark.here .markText {color:var(--accent)}
+.markText.rightAligned {left:auto;right:18px;text-align:right}
+#timeDock .yearItems {min-width:0}
+#timeDock .yearItems .eventChip {max-width:260px;display:block;text-overflow:ellipsis;overflow:hidden;flex:none}
+#timeDock .timeHead>span {white-space:nowrap}
+#assistMenu .aiTasks button span {min-width:0;overflow-wrap:anywhere}
+
+
+/* Shared reading surfaces and predictable action rows across creation and review. */
+:root {--panel:#1b1e22;--line:#343a40;--dim:#a8b3bc;--accent:#96e3cd}
+body {font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+header {background:#16191d;border-bottom:1px solid #ffffff09}
+#library aside {background:#16191d;border-right:1px solid #ffffff09;overflow-y:auto;scrollbar-width:thin}
+aside button.active {background:#233834;color:var(--accent)}
+aside button.active .icon {stroke:var(--accent)}
+#library .offlineMark,.aiTop .offlineMark {color:var(--accent);letter-spacing:0}
+#library aside small {font-size:11px;line-height:1.8}
+#assistMenu .aiTop .offlineMark {padding:0}
+#assistMenu .aiTasks button {border-radius:9px}
+#assistMenu .aiTasks button+button {border-top:1px solid #ffffff06}
+#assistMenu .aiTasks button .icon {width:19px;height:19px}
+#assistMenu .aiTasks small {line-height:1.6}
+dialog {background:#1e2126;border-color:#3a4149;box-shadow:0 18px 70px #0009, inset 0 1px #ffffff05}
+#heading {line-height:1.42;letter-spacing:.025em;overflow-wrap:anywhere}
+#dismiss {color:#c2cbd2}
+#formError:not(:empty) {padding:8px 12px;color:#ffc2ad;background:#482922;border-radius:8px}
+#fields :is(input,textarea,select):focus {border-color:var(--accent);box-shadow:0 0 0 2px #94e0cc18}
+#fields summary {cursor:pointer}
+#fields summary:focus-visible,#fields pre:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+#buttons>button:not(.primary,.danger):not(:disabled):hover {background:#ffffff10}
+#buttons>button.primary {padding-inline:18px}
+#dialog:has(.guideIndex) {width:min(660px,92vw)}
+#form:has(.guideIndex,.mdBox) {display:flex;flex-direction:column;max-height:calc(90vh - 48px)}
+#form:has(.guideIndex,.mdBox)>.line,#form:has(.guideIndex,.mdBox) footer {flex:none}
+#fields:has(.guideIndex,.mdBox) {min-height:0;overflow:auto;scrollbar-width:thin;padding:2px 6px 2px 2px}
+.guideIndex details {padding:11px 4px;border-bottom:1px solid var(--line)}
+.guideIndex summary {font-size:15px;font-weight:600;color:#d9e2e9}
+.guideIndex details[open] summary {color:var(--accent)}
+#fields .guideIndex p {margin:8px 14px 4px 18px;line-height:1.8}
+#dialog:has(.timePanel) {width:min(870px,94vw);max-height:95vh}
+#form:has(.timePanel)>:not(#fields) {flex:none}
+#fields:has(.timePanel) {min-height:0;overscroll-behavior:contain}
+#fields .timePanel .timeRow input,#fields .timePanel .timeRow select {padding:7px 10px}
+#fields .timePlan small {font-variant-numeric:tabular-nums}
+#dialog:has(.clockPanel) {width:min(545px,94vw)}
+#fields .timePlans {grid-template-columns:repeat(3,minmax(0,1fr));max-height:none;overflow:visible;gap:12px}
+.timePlans>.traceView,.timePlans>small {grid-column:1/-1}
+#fields .timePlans .timePlan {border-radius:11px;align-content:start;cursor:pointer;border-color:#3c474e;padding:13px;background:#191c20}
+#fields .timePlan input {width:16px;height:16px;accent-color:var(--accent);margin:3px 0}
+#fields .timePlan small {white-space:pre-line;line-height:1.75;grid-column:1/-1}
+#fields .timePlan:has(:checked) {border-color:var(--accent);background:#1d322e;color:var(--accent)}
+#fields .timePlan:has(:checked) small {color:#d1e5df}
+#fields .traceView div {background:#252c33;border-radius:10px}
+#fields .traceView b {font-size:13px;color:#bad2e5}
+#fields .modelPicker {border:0;border-radius:10px;background:#182825;padding:12px 15px;gap:9px}
+#fields .modelResources {border:0;border-left:3px solid #e6bb81;border-radius:3px 10px 10px 3px;background:#302921;gap:6px}
+#fields .modelDetails .modelResources {margin-top:8px}
+#fields .resourceTips summary {font-size:13px;color:#ecd1ad}
+#fields .resourceTips small {display:block;font-size:13px;line-height:1.7;margin-top:5px}
+#fields .rtReviewStrip,#fields .dshStrip {display:flex;align-items:center;background:#192b29;border:0;border-radius:10px;padding:10px 13px}
+#fields .rtReviewLine label {font-size:15px}
+#fields .rtCandidate:focus-within {border-color:var(--accent)}
+#fields .rtCandidate small {line-height:1.65}
+@media(max-height:650px) {
+  #library aside {padding-block:12px;gap:2px}
+  #library aside .brand {padding-bottom:12px}
+  #library aside button {padding-block:9px}
+  #library .rule {margin:6px 10px}
+  #fields .mdBox {gap:6px}
+  #fields .mdBox pre {height:110px}
+  #dialog:has(.mdBox) {padding-block:16px}
+}

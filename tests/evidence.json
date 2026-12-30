@@ -1,0 +1,19 @@
+{
+  "edges": [
+    {
+      "valid": true,
+      "value": 9999
+    },
+    {
+      "valid": true,
+      "value": 10000
+    },
+    {
+      "valid": false,
+      "value": 10001
+    }
+  ],
+  "excerpt": "今夜我守灯。",
+  "speaker": "弥川",
+  "place": "浅湾"
+}

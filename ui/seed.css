@@ -1,0 +1,47 @@
+/* The preview follows the chosen raster aspect, with controls kept out of the paper. */
+#dialog:has(.seedPanel) {width:min(96vw,1580px);max-height:96vh;padding:18px 22px}
+#fields:has(.seedPanel) {display:block;margin-top:12px}
+.seedPanel {--seedline:#41474c;--gold:#f2cf94;font-size:14px;line-height:1.45}
+.seedHeader,.seedMeta,.seedRegion,.seedLayer {display:flex;align-items:center;gap:8px}
+.seedHeader {padding:0 0 12px;border-bottom:1px solid var(--seedline)}
+.seedHeader input {width:clamp(122px,15vw,250px);font-variant-numeric:tabular-nums}
+.seedHeader span {margin-left:auto;color:#ced2d5}
+.seedBody {display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,23vw,324px);gap:18px;margin-top:12px}
+.seedPreview {display:flex;flex-direction:column;gap:9px;min-width:0}
+.seedMeta {justify-content:space-between;color:#bdcacc}
+.seedPaper {position:relative;display:grid;place-items:center;min-height:0;flex:1;background:#10171b;border:1px solid #455055;border-radius:7px;overflow:hidden}
+.seedCanvas {display:block;width:min(100%,max(470px,calc(192vh - 597px)));height:auto;aspect-ratio:2;touch-action:none;cursor:crosshair}
+.seedWait {position:absolute;top:48%;background:#152129e6;color:#ffdfad;padding:10px 16px;border-radius:6px}
+.seedRegion {flex-wrap:wrap;font-size:13px}
+.seedRegion span {margin-right:auto;color:var(--gold)}
+.seedSide {max-height:max(345px,calc(92vh - 188px));overflow:auto;border-left:1px solid var(--seedline);padding:0 9px 0 16px}
+#fields .seedSide select {width:100%;min-width:0}
+.seedParams {margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--seedline)}
+#fields .seedParams label {display:grid;grid-template-columns:60px 1fr 34px;align-items:center;gap:8px;margin-top:9px;font-size:13px}
+#fields .seedParams input {padding:0;min-width:0;height:17px}
+#fields .seedParams b {text-align:right;font-variant-numeric:tabular-nums;font-weight:500;color:var(--gold)}
+.seedPanel input {accent-color:var(--accent)}
+#fields .seedLayer label,#fields .seedMeta label {display:flex;gap:7px;align-items:center;cursor:pointer;font-size:13px}
+#fields .seedPanel input[type=checkbox] {width:15px;height:15px;padding:0;margin:0}
+#fields .seedPanel button {white-space:nowrap;justify-content:center;min-height:30px;padding:6px 11px}
+.seedLayers {margin:8px 0}
+.seedLayer {margin-top:4px}
+.seedLayer small {flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#a7b5bc;text-align:right;font-variant-numeric:tabular-nums}
+.seedLayer:has(input:checked) small {color:var(--gold)}
+#fields .seedLayer button {color:var(--accent)}
+.seedPanel small {display:block;color:#b5c0c5;font-size:12px}
+.seedMessage {min-height:34px}
+#form:has(.seedPanel){display:flex;flex-direction:column;max-height:calc(96vh - 40px)}
+#fields:has(.seedPanel){min-height:0;overflow:auto}
+#form:has(.seedPanel)>:not(#fields){flex-shrink:0}
+.seedBody{height:clamp(285px,calc(96vh - 242px),1010px);min-height:0}
+.seedPreview,.seedSide{min-height:0;max-height:100%}
+.seedSide{scrollbar-width:thin}
+.seedPaper{container-type:size;min-height:120px}
+.seedCanvas{width:min(100cqw,calc(100cqh * var(--frame-ratio,2)));height:auto;aspect-ratio:var(--frame-ratio,2)}
+.seedFrame{display:grid;gap:8px;padding-bottom:11px;border-bottom:1px solid var(--seedline);margin-bottom:10px}
+#fields .seedFrame label{min-width:0;font-size:13px;gap:4px}
+#fields .seedFrame input,#fields .seedSide select{padding:7px 9px}
+.seedRegion,.seedMeta{flex-shrink:0}
+.seedMessage{min-height:20px}
+@media(max-width:950px){.seedHeader {flex-wrap:wrap}.seedHeader span {margin-left:0}.seedBody{gap:10px}.seedSide{padding-left:10px}}

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <!-- The geometry is shared. A fragment selects the pigments for each dark palette. -->
+  <style>
+    #night:target ~ g, #night:target ~ defs {
+      --sky:#0d1822;--mist:#608389;--water:#172e39;--ridge:#0f2735;--fog:#8eaba5;--shore:#0a1a21;--moon:#ffeacc
+    }
+    #forest:target ~ g, #forest:target ~ defs {
+      --sky:#102219;--mist:#749581;--water:#1c362d;--ridge:#102f25;--fog:#a8bea0;--shore:#091d17;--moon:#fff1b2
+    }
+    #violet:target ~ g, #violet:target ~ defs {
+      --sky:#221932;--mist:#947e9d;--water:#382b48;--ridge:#382747;--fog:#b7a7cb;--shore:#1d172d;--moon:#ffe0c5
+    }
+    :target ~ .moonlight {display:inline}
+  </style>
+  <g id="night"/><g id="forest"/><g id="violet"/>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="var(--sky,#e9dcc0)"/><stop offset=".48" stop-color="var(--mist,#fff7e0)"/><stop offset="1" stop-color="var(--water,#e9dfc8)"/>
+    </linearGradient>
+    <linearGradient id="wash" x2=".12" y2="1">
+      <stop stop-color="var(--ridge,#2f4846)"/><stop offset=".6" stop-color="var(--ridge,#657b76)"/><stop offset="1" stop-color="var(--fog,#f3ebd6)"/>
+    </linearGradient>
+    <filter id="brush" x="-6%" y="-10%" width="112%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency=".025 .065" numOctaves="4" seed="5" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="23" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <g id="pine" stroke="var(--shore,#263e39)" stroke-width="2.4" fill="none" stroke-linecap="round">
+      <path d="M0 1q-6-18 4-38t-2-38M0-25l-17-12-16-2m38-4 15-9 18-1M4-57l-13-7-9 1"/>
+      <path d="M-43-38q7-8 19-6l14 6m17-16q13-9 34 0M-26-64q12-7 24 1M-9-75q11-9 24 0" stroke-width="6"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v400H0z"/>
+  <g>
+    <circle cx="831" cy="105" r="43" fill="var(--moon,#c35946)" opacity=".94"/>
+  </g>
+  <g class="moonlight" display="none" fill="var(--moon)" opacity=".42">
+    <circle cx="831" cy="105" r="55" opacity=".15"/>
+    <circle cx="831" cy="105" r="71" opacity=".09"/>
+    <circle cx="705" cy="41" r="1.3"/><circle cx="905" cy="62" r=".8"/><circle cx="651" cy="60" r="1"/>
+    <circle cx="938" cy="26" r="1"/><circle cx="745" cy="48" r=".8"/><circle cx="866" cy="33" r="1.3"/>
+    <path d="M793 290h75l-40 2zm-29 12h111l-83 2zm21 10h85l-49 2zm-15 27h130l-71 2zm23 9h61l-39 2zm-24 17h100l-62 2z"/>
+  </g>
+  <g filter="url(#brush)" fill="url(#wash)">
+    <path opacity=".35" d="M0 151L102 77 198 166 285 147 372 187 515 84 542 104 570 63 606 49 675 124 691 105 770 179 870 133 966 71 1013 103 1109 38 1200 82V266H0Z"/>
+    <path opacity=".52" d="M0 274L174 245 271 180 314 197 399 176 485 201 588 126 671 174 734 151 804 234 869 189 909 165 940 103 961 117 1013 54 1038 92 1060 80 1100 145 1163 108 1200 146V282H0Z"/>
+    <path opacity=".8" d="M460 302L538 268 599 187 635 164 694 229 738 268 787 297ZM812 283L886 247 913 203 947 192 978 140 1003 170 1043 115 1071 88 1085 106 1107 75 1160 156 1200 182V304Z"/>
+    <path opacity=".54" d="M-5 332L143 263 166 292 237 270 328 305 416 264 491 260 547 200 590 224 640 296 742 336Z"/>
+    <path fill="var(--shore,#354d48)" d="M1205 124l-53 38-15 67-31-12-38 72-39 3-53 31-76 10 306 16ZM0 250l102 50 52-7 63 44 189 25L0 372Z"/>
+  </g>
+  <g opacity=".91">
+    <use href="#pine" transform="translate(1140 236) scale(1.4)"/>
+    <use href="#pine" transform="translate(1089 273) scale(.8)"/>
+    <use href="#pine" transform="translate(1058 307) scale(.52)"/>
+    <use href="#pine" transform="translate(1106 256) scale(.51)"/>
+  </g>
+  <g fill="var(--shore,#304642)" stroke="var(--shore,#304642)" stroke-linejoin="round">
+    <path d="M988 286h28l-3-8h-21zm2-17h24v-4h-24zM993 254h18v-5h-18z"/>
+    <path d="M972 279q23-2 30-15 8 13 30 15l-9 2h-43zm4-14q14-1 26-16 12 15 26 16l-7 2h-37zm3-15q16-4 23-19 7 15 23 19l-8 2h-30z"/>
+    <path d="M1002 220v18m-12 50-2 23h28l-2-23z"/>
+    <path d="M787 323q33 7 65-2l-10 8h-46zM819 321v-62l-25 52 25-3zM824 274v33l16 2z"/>
+    <path fill="none" d="M766 334h101m-75 7h49m-81 11h164m28-3h88M607 333h119m-48 28h126m51 8h174M536 344h116" opacity=".45"/>
+    <path fill="none" stroke-width="2" d="M702 86q9 0 14 6 4-9 13-8M738 65q8-2 12 4 4-8 12-7M723 104q6-1 9 3 4-7 10-6"/>
+  </g>
+</svg>

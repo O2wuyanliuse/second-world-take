@@ -1,0 +1,109 @@
+/* T17 通用往返：材料勾选、提问整理、回复粘贴与待确认候选。沿用暗色与中文交互。 */
+#dialog:has(.rt) {width:min(1180px,96vw);max-height:95vh;background:#1c1e21}
+#form:has(.rt) {display:flex;flex-direction:column;max-height:calc(95vh - 46px)}
+#form:has(.rt)>:not(#fields) {flex-shrink:0}
+#form:has(.rt) #formError {max-height:12vh;overflow:auto}
+#fields:has(.rt) {min-height:0;align-content:start;grid-template-columns:minmax(0,1fr);overflow:auto;scrollbar-width:thin}
+.rt {display:flex;flex-direction:column;gap:12px;min-height:0}
+.rt p {font-size:14px;color:#c2c7cd;line-height:1.8;margin:0}
+.rt h3 {font-size:14px;font-weight:600;color:var(--accent);margin:0 0 6px}
+.rt small {font-size:13px;color:#a9b1ba}
+.rtGroups {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.rtGroup {border:1px solid #36393d;border-radius:12px;background:#16181b;padding:12px;max-height:44vh;overflow:auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:6px}
+#fields .rtRow {display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 9px;align-items:start;padding:7px 8px;border-radius:8px;cursor:pointer;background:#ffffff05}
+#fields .rtRow:hover {background:#ffffff0f}
+.rtRow input {width:16px;height:16px;accent-color:var(--accent);margin-top:3px}
+.rtRow b,.rtRow span {grid-column:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rtRow b {font-weight:500;font-size:14px}
+.rtRow span {font-size:12px;color:#8f98a3}
+.rtSource {border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px}
+.rtSource b {font-weight:500;font-size:14px}
+#fields .rtSource button {font-size:13px;padding:5px 10px;color:var(--accent);background:#92deca13;align-self:start}
+.rtBlocks {display:flex;flex-direction:column;gap:5px}
+#fields .rt textarea {width:100%;line-height:1.75;font-size:14px;min-height:96px;resize:vertical}
+#fields .rt textarea.rtFinal,#fields .rt textarea.rtReply {min-height:clamp(120px,17vh,190px);font-family:inherit}
+.rt:has(.rtReply) {gap:9px}
+.rt:has(.rtReply) .rtStatus:empty,.rt:has(.rtReply) .rtSave:empty {display:none}
+#fields .rtActions {display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+#fields .rtActions button {font-size:13px;padding:6px 12px}
+#fields .rtActions select {flex:1;min-width:0}
+.rtStatus {display:block;min-height:18px}
+.rtSave {display:block;min-height:18px;color:#9fb3ae}
+.rtSaveBad {color:#f0a48f}
+#fields .rtRow.rtOff {opacity:.55;cursor:default}
+#fields .rtRow.rtOff input {cursor:default}
+.rtNote {display:block;color:#e8b98a}
+.rtProblems {margin:0;padding-left:20px;color:#e8b98a;font-size:13px;line-height:1.8}
+.rtProblems:empty {display:none}
+.rtCandidates {display:flex;flex-direction:column;gap:9px}
+.rtCandidate {border:1px solid #3a4a47;border-radius:11px;background:#17201f;padding:11px 13px;display:flex;flex-direction:column;gap:7px}
+.rtCandidate b {font-weight:600;font-size:14px}
+.rtCandidate p {font-size:14px;color:#dfe3e8;white-space:pre-wrap;overflow-wrap:anywhere;max-height:150px;overflow:auto}
+.rtWarn {border:1px solid #6b5334;border-radius:11px;background:#2a2118;padding:12px;display:flex;flex-direction:column;gap:9px}
+.rtWarn p {color:#f0d6ae}
+#fields .rtWarn button {font-size:13px;padding:6px 12px;align-self:start}
+@media(max-width:1000px),(max-height:680px) {
+  #dialog:has(.rt) {padding:14px}
+  .rt {gap:8px}
+  .rtGroups {grid-template-columns:minmax(0,1fr)}
+  .rtGroup {max-height:26vh}
+  #fields .rt textarea.rtFinal,#fields .rt textarea.rtReply {min-height:120px}
+}
+.rtSummary {margin-right:auto;min-width:0;color:var(--accent);overflow-wrap:anywhere;max-height:4.8em;overflow:auto}
+#buttons:has(.rtSummary) button {flex-shrink:0}
+.rt .rtEffect,.rt .rtNew {color:var(--accent)}
+.rtNew,.rtEarlier {font-size:12px;font-weight:600;align-self:flex-start}
+.rtEarlier {color:#b7bec7}
+.rtCandidate:has(.rtEarlier) {background:#1b1d21;border-color:#373c42}
+.rtCandidate b,.rtCandidate small {overflow-wrap:anywhere}
+.rt:has(.rtWarn)>:not(.rtWarn) {opacity:.58}
+
+#fields .rtActions .rtChoose {color:var(--accent);background:#233e38;border:1px solid #44675e}
+#fields .rtActions .rtChoose:hover {background:#315248}
+.rtPicker {border-top:1px solid #ffffff17;margin-top:4px;padding-top:10px;display:grid;gap:8px}
+.rtPicker strong {font-size:13px;font-weight:500;color:#cdd7d6}
+.rtChoices,.rtPicked {display:flex;gap:7px;flex-wrap:wrap;max-height:132px;overflow:auto}
+.rtPicked:empty {display:none}
+#fields .rtPicked button {padding:4px 9px;font-size:12px;color:var(--accent)}
+#fields .rtChoices label {display:flex;align-items:center;cursor:pointer;font-size:14px;gap:9px;background:#141619;border:1px solid #394044;border-radius:8px;padding:8px 12px;max-width:100%}
+#fields .rtChoices label:has(:checked) {background:#213c35;border-color:#71bfae;color:#c0fff0}
+#fields .rtChoices label:hover {border-color:#79b4a9}
+#fields .rtChoices input {accent-color:var(--accent);width:16px;height:16px;flex:none;cursor:pointer;margin:0}
+.rtActions .rtEffect {flex:1;min-width:150px}
+.sharedOwners {color:#c8baff}
+
+/* Keep the active candidate and its destination together, even on a short window. */
+#dialog:has(.rtReview) {width:min(690px,95vw);max-height:95vh}
+#form:has(.rtReview) {display:flex;flex-direction:column;max-height:calc(95vh - 46px)}
+#form:has(.rtReview)>:not(#fields) {flex-shrink:0}
+#fields:has(.rtReview) {grid-template-columns:minmax(0,1fr);overflow:auto;scrollbar-width:thin;padding-right:3px}
+.rtReview {display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.rtReviewStrip,.rtReviewLine {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rtReviewStrip {background:#94e0cc0c;border:1px solid #39564e;border-radius:10px;padding:10px 13px}
+.rtReviewStrip b {color:var(--accent);white-space:nowrap;font-size:13px}
+.rtReviewStrip span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.rtReviewLine {margin-top:5px}
+#fields .rtReviewLine label {font-weight:600;color:#ebefef}
+#fields .rtReview textarea {padding:13px 15px;line-height:1.75;min-height:108px;height:clamp(126px,21vh,202px);
+  max-height:35vh;border-left:3px solid var(--accent);resize:vertical;scrollbar-width:thin}
+#fields .rtReview textarea:focus {border-color:var(--accent);box-shadow:0 0 0 2px #94e0cc12}
+.rtReview .rtPicker {padding-top:12px;min-width:0}
+.rtReview .rtPicker strong {font-size:14px;font-weight:600;color:#ebefef}
+.rtReview .rtEffect {color:var(--accent);font-size:13px}
+.rtReview .rtChoices {scrollbar-width:thin;max-height:clamp(68px,15vh,130px)}
+.rtReview .rtOrigin {color:var(--accent);font-size:11px;white-space:nowrap}
+#fields .rtReview .rtChoices label:has(.rtOrigin) {border-color:#4c7c72}
+#fields .rtReview .rtChoices label:has(:checked) {border-color:var(--accent)}
+.rtReturnHint {color:#a7adb5}
+.rtLater {margin-right:auto}
+.rtReview .rtWarn {display:flex;flex-direction:row;align-items:center;flex-wrap:wrap}
+#fields .rtReview .rtWarn p {flex-basis:100%;margin:0}
+.evCard:has(.evWritten) {border-color:var(--accent);border-left-width:4px;outline:none}
+.evWritten {display:block;font-size:13px;color:var(--accent)}
+@media (max-height:680px) {
+  #dialog:has(.rtReview) {padding:14px}
+  .rtReview {gap:7px}
+  #fields .rtReview textarea {height:112px}
+  .rtReviewStrip {padding:7px 10px}
+  #form:has(.rtReview) footer {margin-top:10px}
+}

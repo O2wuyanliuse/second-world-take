@@ -1,0 +1,19 @@
+{
+  "speaker": "林渡",
+  "cases": [
+    {
+      "chapter": 5,
+      "visible": true
+    },
+    {
+      "chapter": 6,
+      "visible": true
+    },
+    {
+      "chapter": 7,
+      "visible": false
+    }
+  ],
+  "place": "浮桥",
+  "words": "守桥人叫白鹭。"
+}

@@ -1,0 +1,25 @@
+import {changesForEras,checkedEra,through,covers,clusters} from '../ui/eraRules.js'
+import assert from 'node:assert/strict'
+const e=(id,y)=>({id,kind:'事件',details:{when:String(y)}})
+const era={name:'初航',track:'航海史',start:-1,end:0,fromId:'a',toId:'b',follow:true}
+const g={nodes:[e('a',-1),e('b',0)],studio:{eras:[era,{...era,name:'定稿',follow:false}]}}
+assert.ok(covers(era,-1)&&!covers(era,0))
+assert.equal(through(checkedEra({...era,start:0,include:true})),0)
+assert.throws(()=>checkedEra({...era,start:0}))
+assert.throws(()=>checkedEra({...era,start:''}))
+assert.throws(()=>checkedEra({...era,end:null}))
+assert.ok(covers(checkedEra({...era,toId:null,end:null}),99999))
+const n=structuredClone(g)
+n.nodes[1]=e('b',5)
+assert.equal(changesForEras(g,n).length,2)
+assert.equal(n.studio.eras[0].end,5)
+assert.equal(n.studio.eras[1].end,0)
+const lost=structuredClone(g)
+lost.nodes.pop()
+assert.match(changesForEras(g,lost)[0],/待核/)
+assert.equal(lost.studio.eras[0].end,0)
+const inverted=structuredClone(g)
+inverted.nodes[1]=e('b',-10)
+assert.throws(()=>changesForEras(g,inverted))
+assert.equal(clusters(Array.from({length:30},()=>({year:0})),400,-100,100)[0].length,30)
+console.log('PASS U04 unknown, ongoing, negative, zero, same year, grouping, fixed, follow, inversion and removal')

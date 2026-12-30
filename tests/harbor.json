@@ -1,0 +1,183 @@
+{
+  "fixtureVersion": 1,
+  "worldId": "demo",
+  "calendar": {
+    "unit": "year",
+    "name": "世界历"
+  },
+  "map": {
+    "version": "bay-v1",
+    "coordinates": "normalized-top-left"
+  },
+  "nodes": [
+    {
+      "id": "port",
+      "name": "岚港"
+    },
+    {
+      "id": "north",
+      "name": "北境议会"
+    },
+    {
+      "id": "sea",
+      "name": "海盟"
+    }
+  ],
+  "periods": [
+    {
+      "node": "port",
+      "state": "active",
+      "start": 100,
+      "end": 600
+    },
+    {
+      "node": "port",
+      "state": "ruin",
+      "start": 600,
+      "end": null
+    }
+  ],
+  "positions": [
+    {
+      "node": "port",
+      "start": 100,
+      "end": 300,
+      "bank": "西岸",
+      "xy": [
+        0.22,
+        0.45
+      ]
+    },
+    {
+      "node": "port",
+      "start": 300,
+      "end": 600,
+      "bank": "东岸",
+      "xy": [
+        0.72,
+        0.55
+      ]
+    },
+    {
+      "node": "port",
+      "start": 600,
+      "end": null,
+      "bank": "东岸",
+      "xy": [
+        0.72,
+        0.55
+      ],
+      "layer": "ruin"
+    }
+  ],
+  "relations": [
+    {
+      "id": "r1",
+      "from": "north",
+      "to": "port",
+      "type": "governs",
+      "start": 100,
+      "end": 400
+    },
+    {
+      "id": "r2",
+      "from": "sea",
+      "to": "port",
+      "type": "governs",
+      "start": 400,
+      "end": 600
+    }
+  ],
+  "areaHistory": [
+    {
+      "owner": "north",
+      "range": "west",
+      "start": 100,
+      "end": 300
+    },
+    {
+      "owner": "north",
+      "range": "both-banks",
+      "start": 300,
+      "end": 400
+    },
+    {
+      "owner": "sea",
+      "range": "east",
+      "start": 400,
+      "end": null
+    }
+  ],
+  "events": [
+    {
+      "year": 100,
+      "name": "建港",
+      "subject": "port"
+    },
+    {
+      "year": 300,
+      "name": "迁址",
+      "subject": "port"
+    },
+    {
+      "year": 400,
+      "name": "交接",
+      "subject": "port"
+    },
+    {
+      "year": 600,
+      "name": "废港",
+      "subject": "port"
+    }
+  ],
+  "expect": [
+    {
+      "year": 99,
+      "state": "absent",
+      "bank": null,
+      "governor": null
+    },
+    {
+      "year": 100,
+      "state": "active",
+      "bank": "西岸",
+      "governor": "north"
+    },
+    {
+      "year": 299,
+      "state": "active",
+      "bank": "西岸",
+      "governor": "north"
+    },
+    {
+      "year": 300,
+      "state": "active",
+      "bank": "东岸",
+      "governor": "north"
+    },
+    {
+      "year": 399,
+      "state": "active",
+      "bank": "东岸",
+      "governor": "north"
+    },
+    {
+      "year": 400,
+      "state": "active",
+      "bank": "东岸",
+      "governor": "sea"
+    },
+    {
+      "year": 599,
+      "state": "active",
+      "bank": "东岸",
+      "governor": "sea"
+    },
+    {
+      "year": 600,
+      "state": "ruin",
+      "bank": "东岸",
+      "governor": null
+    }
+  ]
+}

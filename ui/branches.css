@@ -1,0 +1,93 @@
+/* T19 · 固定输入与底部操作，长候选和快照在各自栏内滚动。 */
+#branchPaths {fill:none;pointer-events:none;stroke:#dfb474;stroke-width:1.8;stroke-dasharray:5 6}
+#branchPaths path {opacity:.45}
+#branchPaths path.brLit {opacity:1;stroke-width:2.3}
+#inputPaths .brSoft,#branchPaths .brSoft {stroke:#a6aec8;stroke-dasharray:2 7}
+#plane.overview #branchPaths path:not(.brRejected) {display:none}
+#selection #branchAction {background:#253e39;color:#a3e8d8;font-weight:600}
+#selection #branchAction:hover {color:#101b19;background:var(--accent)}
+.node.brCard:not(.chosen,.fixed) {border-color:#6a6486}
+.node.brAdopted:not(.chosen,.fixed) {border-color:#578e81}
+#dialog:has(.brBatch) {width:min(985px,95vw)}
+#dialog:has(.brDetails) {width:min(680px,94vw)}
+#form:has(.brBatch,.brDetails) {display:flex;flex-direction:column;max-height:calc(92vh - 52px)}
+#fields:has(.brBatch,.brDetails) {min-height:0;overflow:auto;grid-template-columns:minmax(0,1fr)}
+.brBatch {display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.3fr);gap:16px;height:min(61vh,640px)}
+.brBatch h3,.brDetails h3 {margin:0;font-size:15px}
+.brBatch :is(.brBase,.brOutput) {border:1px solid #373c40;border-radius:14px;background:#141619;padding:14px;min-width:0;min-height:0}
+.brBase,.brDetails,.brEntry,.brChange,.brImpact {display:grid;gap:10px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.brBase,.brList {overflow:auto;overscroll-behavior:contain}
+.brBatch .brOutput {display:flex;flex-direction:column;gap:12px}
+.brList {display:grid;gap:10px;grid-template-columns:minmax(0,1fr);padding-right:4px}
+.brEntry {padding:12px 14px;background:#202328;border-radius:11px;border:1px solid #34383e}
+.brRow,.brActions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brRow>label,.brRow h3 {flex:1;min-width:90px}
+.brRow b,.brDetails>small:first-child,.brImpact b {color:var(--accent)}
+#fields .brRow select {width:82px}
+#fields .brRow :is(select,button) {align-self:flex-end}
+#fields .brBatch label,#fields .brChange label {display:grid;gap:4px;font-size:13px;color:#bec9cc}
+#fields .brBatch :is(input,textarea,select),#fields .brChange textarea {padding:7px 10px;font-size:14px}
+#fields .brBatch textarea,#fields .brChange textarea {min-height:54px;height:62px;resize:vertical}
+#fields .brBase textarea {height:96px}
+#fields .brEntry details label,#fields .brChange details label {margin-top:7px}
+#fields :is(.brBase,.brDetails,.brChange,.brEntry) summary {cursor:pointer;color:#a9ded3;font-size:13px}
+.brInputs details,.brHistory details {border-bottom:1px solid #383c40;padding:5px 0}
+.brInputs summary {display:flex}
+.brInputs .roleRow {flex:1;min-width:0;gap:6px;padding:4px}
+#fields .brInputs .roleRow select {width:90px}
+.brDetails p,.brChange p,.brBase p {white-space:pre-wrap;margin:4px 0;line-height:1.65;user-select:text}
+.brDetails {max-height:60vh;overflow:auto;padding-right:5px}
+#fields .brActions button {flex:1;justify-content:center;color:#ace6db;background:#26403a}
+#fields .brActions button:hover {background:#36524b}
+.brImpact {padding:10px 12px;gap:4px;background:#162321;border:1px solid #304741;border-radius:9px}
+.brImpact p {font-size:13px}
+.brChange {order:3;border-top:1px solid #414747;padding-top:9px}
+.brError {color:#ffc098}
+@media(max-width:900px) {
+  #selection {max-width:94vw;flex-wrap:wrap;justify-content:center;gap:1px}
+  #selection button {font-size:12px;padding:6px}
+  #fields .brBatch {grid-template-columns:minmax(0,1fr);height:auto}
+  .brBase,.brList {overflow:visible}
+  #form:has(.brBatch,.brDetails) footer {flex-wrap:wrap}
+}
+
+/* T20 · 裁定与依赖提示。正式关系继续使用原有样式。 */
+#impactReturn {bottom:74px;right:18px;color:#ffc4b9;background:#342321;border-color:#80514b;padding:9px 14px}
+#impactReturn:hover {background:#51312d}
+#branchPaths path.brRejected {
+  opacity:1;stroke:#ff8279;stroke-width:2.5;stroke-dasharray:9 4;vector-effect:non-scaling-stroke
+}
+#branchPaths path[data-impact="待核"] {stroke-dasharray:4 4}
+#branchPaths path.brRejected.brLit {stroke-width:3}
+#plane .node.brDenied,#plane .node.brRejected {border-color:#ff8279;--impact:#ff8279}
+#plane .node.brReview,#plane .node.brMissing {border-color:#f8bb78;--impact:#f8bb78}
+#plane .node.brIndependent {border-color:#86cebd;--impact:#86cebd}
+#plane .node[data-impact].chosen {outline:2px solid var(--accent);outline-offset:4px}
+.node .brBadge {
+  position:absolute;bottom:-10px;right:10px;font-size:12px;line-height:19px;border-radius:7px;
+  background:#231e21;padding:0 8px;color:var(--impact);border:1px solid currentColor;
+  pointer-events:none;white-space:nowrap;z-index:1
+}
+#plane.far .node .brBadge {font-size:17px;line-height:24px}
+#plane.overview .node .brBadge {font-size:27px;line-height:34px}
+@keyframes brPulse {
+  0%,100% {box-shadow:0 0 0 1px var(--impact)}
+  50% {box-shadow:0 0 0 3px var(--impact),0 0 23px color-mix(in srgb,var(--impact) 32%,transparent)}
+}
+#plane .node:is(.brDenied,.brRejected,.brReview) {box-shadow:0 0 0 1px var(--impact)}
+@media (prefers-reduced-motion:no-preference) {
+  #editor:not(:has(#reduceMotion:checked)) .node:is(.brDenied,.brRejected,.brReview) {
+    animation:brPulse 2.4s ease-in-out 3
+  }
+}
+#fields .brActions .brReject {background:#492d30;color:#ffb7ae}
+#fields .brActions .brReject:hover {background:#66383b}
+.brDecision,.brReason {display:grid;gap:8px;min-width:0}
+.brDecision b,.brReason strong {color:#ffb6ac}
+.brDecision textarea {resize:vertical}
+.brReason {border-left:3px solid #ff8279;background:#312426;padding:10px 14px;border-radius:6px}
+.brConsequences {max-height:22vh;overflow:auto;color:#d0d4da;font-size:13px;line-height:1.9}
+.brConsequences summary {cursor:pointer;color:#b4e2d6}
+#fields .brDecision p,#fields .brReason p {margin:0;line-height:1.65}
+#fields:has(.brDecision) {grid-template-columns:minmax(0,1fr)}
+#fields .brDecision textarea {min-height:70px;height:90px}

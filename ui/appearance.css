@@ -1,0 +1,104 @@
+/* Only interface surfaces inherit these colours. Images, map pixels and reader pages keep their own. */
+:root, [data-palette="深色模式"] {
+  --accent:#96e3cd; --desk:#10151a; --base:#101113; --bar:#16191d;
+  --panel:#1b1e22; --raised:#1e2126; --selected:#23413c; --ink:#edeff2;
+  --dim:#a8b3bc; --line:#343a40; --link:#819fa1; --warning:#ffd29a;
+}
+[data-palette="松林"] {
+  --accent:#b8e497; --desk:#14231c; --base:#101915; --bar:#1a2922;
+  --panel:#1e3026; --raised:#25382d; --selected:#345039; --ink:#f1f5e9;
+  --dim:#b7caba; --line:#485e50; --link:#94b691; --warning:#ffcf89;
+}
+[data-palette="暮色"] {
+  --accent:#d8c3ff; --desk:#211b2c; --base:#181521; --bar:#231e31;
+  --panel:#292338; --raised:#332c43; --selected:#513d69; --ink:#f5f0ff;
+  --dim:#c9bddb; --line:#5d506e; --link:#b6a3d5; --warning:#ffcc96;
+}
+[data-palette="羊皮卷"] {
+  --accent:#664039; --desk:#ede0c4; --base:#f8efd9; --bar:#f1e5ce;
+  --panel:#fff6e3; --raised:#faf0dc; --selected:#ead6b7; --ink:#392e2a;
+  --dim:#655952; --line:#bcada0; --link:#846b5e; --warning:#903526;
+}
+:root {
+  --focus:color-mix(in srgb,var(--accent),white 40%);
+  --halo:color-mix(in srgb,var(--accent) 22%,transparent);
+}
+body {background:var(--base);color:var(--ink);accent-color:var(--accent)}
+header,#library aside {background:var(--bar)}
+#dialog,#assistMenu {color:var(--ink);background:var(--raised);border-color:var(--line)}
+#app[data-art=orbit] #hero,#app[data-art=orbit] .cover:not([style*="background-image"]) {
+  background-image:url(orbit.svg);background-position:78% center;
+}
+#app[data-art=orbit] .node:not(.folded) {border-radius:5px 18px}
+#app[data-art=orbit] #stage {background-image:radial-gradient(var(--halo) .8px,transparent 1px)}
+#app[data-art=orbit] .worldSheet .sheetHead {border-top:2px solid var(--accent)}
+#app.plain #stage {background-image:none}
+#app.plain .node:not(.folded) {background:var(--raised);border-radius:6px}
+#app.plain .sheetHead {background:var(--bar)}
+:root:not([data-palette="深色模式"]) {
+  & :is(.tab,input,textarea,select,.chronScale,#fields .seedFrame,#compose select) {background-color:var(--base)}
+  & :is(.tab.active,aside button.active,#app #assistHub,#studioHub[aria-expanded=true],#toolbar #timeline[aria-expanded=true],
+       #fields .eraBlock,#fields .eraCluster.current,
+       .sheetBody .sheetLine.active,.sheetEra,.timeSheet .sheetLine.indexed,#fields .eraJump,
+       .node .enterLocal,#backToSheet,#returnRelated,#dragLabel,.studioActions button,.optReceipt:not(.invalid)) {
+    background:var(--selected);color:var(--accent);
+  }
+  & :is(#studioPanel,#timeDock,#inspector,#firstUseGuide:not([data-step=start]),.floating,.worldSheet,.compareFiles section) {
+    background:var(--panel);border-color:var(--line);
+  }
+  & :is(#fields .mapPath button,.studioRow,.sheetBody .sheetLine,.sheetHead,.chronRow) {border-color:var(--line)}
+  & :is(.sheetHead,.studyCover,#dialog .historyStart,.node:not(.pictureCard)) {
+    background:linear-gradient(122deg,var(--raised),var(--panel));
+  }
+  & :is(.node p,.mapDock small,#fields label,#fields p:not(.readerPage p,.historyStart p)) {color:var(--dim)}
+  & :is(.sheetHead small,.sheetBody button,.timeSheet .sheetLine::before,#fields .seedMeta .liveLabel) {color:var(--accent)}
+  & #timeDock .bookTime {background:var(--selected)!important}
+  & #nodes .node:not(.chosen,.fixed,:hover) {border-color:var(--line)}
+  & .edge:not(.chosen,.traced,:hover), & #timeThreads path:not(.hot) {stroke:var(--link)}
+  & .tag rect {fill:var(--panel);stroke:var(--link)}
+  & .tag text {fill:var(--ink)}
+  & .tag.chosen rect {fill:var(--selected);stroke:var(--accent)}
+  & #arrowhead path {fill:var(--link)}
+  & :is(#timeThreads path.hot,#wire,.edgeHit:hover + .edge) {stroke:var(--accent)}
+  & .timeSheet .sheetLine.indexed {box-shadow:inset 3px 0 var(--accent)}
+}
+#dialog:has(.studioPrefs) {width:min(408px,95vw);margin-right:clamp(8px,2vw,36px)}
+#dialog:has(.studioPrefs)::backdrop {backdrop-filter:none;background:#080a101c}
+#form:has(.studioPrefs)>:not(#fields) {flex:none}
+#fields:has(.studioPrefs) {padding:2px 5px 2px 2px}
+.studioPrefs {gap:9px}
+.studioPrefs .line {margin-top:6px}
+.studioPrefs .line select {width:42%;padding:5px 10px}
+.studioPrefs [role=status] {color:var(--accent)}
+.artChoices,.paletteChoices {display:grid;gap:7px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#fields .studioPrefs button {display:grid;position:relative;justify-content:stretch;text-align:center;
+  gap:6px;padding:4px 4px 6px;font-size:13px;border:1px solid var(--line)}
+#fields .studioPrefs button[aria-pressed=true] {border-color:var(--focus);box-shadow:inset 0 0 0 1px var(--focus)}
+.studioPrefs button[aria-pressed=true]::after {content:'✓';position:absolute;right:6px;top:6px;
+  border-radius:50%;background:var(--accent);color:#10151a;font:700 12px/18px system-ui;width:18px}
+.artChoices button::before,.paletteChoices button::before {content:'';border-radius:6px;height:58px;
+  background:var(--desk) url(harbor.svg) 80% center/cover}
+.artChoices [data-art=orbit]::before {background-image:url(orbit.svg)}
+.artChoices [data-art=ink]::before {background-image:var(--ink-scene)}
+.artChoices [data-art=off]::before {background:linear-gradient(140deg,var(--bar) 58%,var(--raised) 58%)}
+#dialog #fields .paletteChoices button {background:var(--panel);color:var(--ink)}
+#dialog #fields .paletteChoices button:enabled:hover {background:var(--raised);color:var(--ink)}
+#dialog #fields .paletteChoices [data-palette="羊皮卷"][aria-pressed=true]::after {color:var(--panel)}
+#dialog #fields .paletteChoices button[aria-pressed=true] {border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.paletteChoices button::before {height:33px;background:linear-gradient(120deg,var(--desk) 35%,var(--selected) 35% 67%,var(--accent) 67%)}
+#form:has(.studioPrefs) footer {flex-wrap:wrap;gap:6px}
+#form:has(.studioPrefs) footer button:first-child {margin-right:auto;color:var(--dim)}
+@media(max-height:680px) {
+  .artChoices button::before {height:38px}
+  .studioPrefs {gap:6px}
+  .studioPrefs select {padding:5px}
+  .studioPrefs .line {margin-top:0}
+  .studioPrefs .paletteChoices button::before {height:24px}
+  .studioPrefs .paletteChoices button {gap:3px}
+  #dialog:has(.studioPrefs) {padding:12px 16px}
+  #dialog #form:has(.studioPrefs) {max-height:calc(95vh - 26px)}
+  #form:has(.studioPrefs) :is(#fields,#buttons) {margin-top:7px}
+}
+@media(max-width:960px) {
+  header {gap:3px;padding-inline:6px}
+}

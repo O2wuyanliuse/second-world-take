@@ -1,0 +1,168 @@
+import { assistantTask, moreAction } from './aiMenu.mjs'
+// Black-box contracts shared by the original and split entry points.
+import assert from 'node:assert/strict'
+
+const button = (p,name) => p.getByRole('button',{name,exact:true})
+const plane = p => p.locator('#plane').evaluate(el => el.style.transform)
+const closeForm = p => p.waitForSelector('#dialog',{state:'hidden'})
+const ready = p => p.waitForFunction(()=>!document.querySelector('#stage').inert &&
+  !document.querySelector('#plane').getAnimations().length)
+
+async function sample(p,name) {
+  if (await p.isVisible('#editor')) await p.click('#home')
+  await p.click('#demo')
+  await p.fill('#fields input',name)
+  await p.click('#buttons .primary')
+  await closeForm(p)
+  await p.waitForSelector('.node')
+  await ready(p)
+}
+
+export async function workspaceBoundary(p,calls,replies) {
+  await sample(p,'P40 档案甲')
+  const id = replies.get('create').id
+  await p.locator('.node').first().dblclick()
+  await p.waitForSelector('#fields [name=title]')
+  assert.match(await p.innerText('#fields'),/同步位置 · 根画布/)
+  await p.keyboard.press('Escape')
+  await p.waitForSelector('#dialog',{state:'hidden'})
+  await p.fill('#draft','甲的草稿')
+  await p.click('#minus')
+  const camera = await plane(p)
+  await moreAction(p,'history')
+  await button(p,'＋ 创建恢复点').click()
+  await p.waitForSelector('#fields button:text("手动保存")')
+  await p.keyboard.press('Escape')
+  await sample(p,'P40 档案乙')
+  await p.fill('#draft','乙的草稿')
+  await button(p.locator('#tabs'),'P40 档案甲').click()
+  assert.equal(await p.inputValue('#draft'),'甲的草稿')
+  assert.equal(await plane(p),camera)
+  await p.click('#worldName')
+  await button(p,'重命名').click()
+  await p.fill('#fields input','P40 档案甲改')
+  const before = calls.filter(x=>x==='change').length
+  await p.click('#buttons .primary')
+  await closeForm(p)
+  assert.equal(calls.filter(x=>x==='change').length,before+1)
+  assert.equal(replies.get('change').id,id)
+  await moreAction(p,'history')
+  await p.locator('#fields button:text("手动保存")').first().click()
+  await button(p,'创建副本').click()
+  await closeForm(p)
+  assert.notEqual(replies.get('recover').id,id)
+  assert.equal(await p.inputValue('#draft'),'甲的草稿')
+  assert.equal(await plane(p),camera)
+  await button(p.locator('#tabs'),'P40 档案乙').click()
+  assert.equal(await p.inputValue('#draft'),'乙的草稿')
+  await p.evaluate(()=>window.flushTest())
+  await p.waitForFunction(()=>document.querySelector('#saved').textContent==='已保存')
+  await p.reload()
+  await p.locator('.tile .open').filter({hasText:'P40 档案甲改'}).first().click()
+  await p.waitForSelector('.node')
+  assert.equal(await plane(p),camera)
+  assert.equal(await p.inputValue('#draft'),'甲的草稿')
+  await p.reload()
+  console.log('PASS workspace: tab identity, drafts, camera, rename, checkpoint copy and reload')
+}
+
+export async function canvasBoundary(p,calls) {
+  await sample(p,'P40 镜头与拖动')
+  const edits = () => calls.filter(x=>x==='change').length
+  const before = edits()
+  const card = p.locator('.node').first()
+  await p.click('#plus')
+  const start = await card.boundingBox()
+  const edge = p.locator('#edges .edge').first()
+  const path = await edge.getAttribute('d')
+  const camera = await plane(p)
+  await p.mouse.move(start.x+40,start.y+40)
+  await p.mouse.down()
+  await p.mouse.move(start.x+100,start.y+76,{steps:6})
+  assert.notEqual(await edge.getAttribute('d'),path)
+  await p.evaluate(()=>window.dispatchEvent(new Event('blur')))
+  await p.mouse.up()
+  assert.deepEqual(await card.boundingBox(),start)
+  assert.equal(await edge.getAttribute('d'),path)
+  assert.equal(edits(),before)
+  const drag = async () => {
+    await p.mouse.move(start.x+40,start.y+40)
+    await p.mouse.down()
+    await p.mouse.move(start.x+100,start.y+76,{steps:6})
+    await p.mouse.up()
+  }
+  await drag()
+  await p.waitForSelector('#undo:enabled')
+  const moved = await card.boundingBox()
+  assert.ok(Math.abs(moved.x-start.x-60)<1 && Math.abs(moved.y-start.y-36)<1)
+  assert.equal(edits(),before+1)
+  await p.click('#undo')
+  await p.waitForSelector('#redo:enabled')
+  assert.equal(await plane(p),camera)
+  assert.equal(await edge.getAttribute('d'),path)
+  await p.click('#redo')
+  await p.waitForSelector('#redo:disabled')
+  assert.deepEqual(await card.boundingBox(),moved)
+  assert.equal(await p.locator('#edges .tag').count(),2)
+  await p.reload()
+  console.log('PASS canvas: zoomed drag, blur cancellation, paths, single history step, undo and redo')
+}
+
+async function panelTakeover(p) {
+  await assistantTask(p,'discussion')
+  await p.getByLabel('提问或粘贴回复').waitFor()
+  // Hold the native close until the next panel owns the shared dialog.
+  await p.evaluate(() => new Promise(resolve => {
+    document.querySelector('#dialog').addEventListener('close',event => {
+      event.stopImmediatePropagation()
+      resolve()
+    },{capture:true,once:true})
+    document.querySelector('#dismiss').click()
+  }))
+  await assistantTask(p,'roundtrip')
+  const first = p.locator('.rtGroup input').first()
+  await first.check()
+  await p.locator('#dialog').dispatchEvent('close')
+  await p.keyboard.press('Escape')
+  assert.equal(await p.locator('.rtWarn').count(),1,'Escape belongs to the new panel')
+  assert.ok(await first.isChecked())
+  await button(p,'仍然关闭').click()
+  await closeForm(p)
+  await p.click('#addNode')
+  await p.click('#dismiss')
+  await closeForm(p)
+}
+
+export async function panelBoundary(p,calls) {
+  await sample(p,'P40 两种回复')
+  const changes = () => calls.filter(op=>op==='change' || op==='addDiscussion').length
+  const before = changes()
+  for (const closeByKey of [true,false]) {
+    await assistantTask(p,'discussion')
+    const input = p.getByLabel('提问或粘贴回复')
+    await input.waitFor()
+    if (closeByKey) await input.fill('讨论草稿保留')
+    else assert.equal(await input.inputValue(),'讨论草稿保留')
+    // A previous native dialog can queue close after a new panel has already opened.
+    await p.locator('#dialog').dispatchEvent('close')
+    if (closeByKey) await p.keyboard.press('Escape')
+    else await p.click('#dismiss')
+    await closeForm(p)
+    await assistantTask(p,'roundtrip')
+    await p.locator('.rtGroup input').first().check()
+    await p.locator('#dialog').dispatchEvent('close')
+    if (closeByKey) await p.click('#dismiss')
+    else await p.keyboard.press('Escape')
+    await p.waitForSelector('.rtWarn')
+    assert.equal(await p.locator('.rtWarn').count(),1)
+    await button(p,'仍然关闭').click()
+    await closeForm(p)
+    await p.click('#addNode')
+    await p.click('#dismiss')
+    await closeForm(p)
+  }
+  await panelTakeover(p)
+  assert.equal(changes(),before)
+  await p.reload()
+  console.log('PASS panels: draft isolation, click and Escape guards, no duplicate close or write')
+}

@@ -1,0 +1,64 @@
+#dialog:has(.revBox) {width:min(1300px,97vw);max-height:96vh;background:#1b1d20}
+#fields:has(.revBox) {grid-template-columns:minmax(0,1fr)}
+#fields .revOpen,#fields .revBar button {color:var(--accent);background:#94e0cc14;flex:none}
+.revBar,.revHeader,.revTools {display:flex;align-items:center;gap:12px;min-width:0}
+.revBar {margin-bottom:14px}
+#dialog .helpCircle {border:1px solid #94e0cc99;color:var(--accent);border-radius:50%;font-size:14px;
+  width:22px;height:22px;padding:0;display:grid;place-items:center;cursor:help;margin-right:auto}
+#dialog .helpTip {position:fixed;pointer-events:none;inset:auto;margin:0;max-width:min(320px,85vw);font:14px/1.7 "Microsoft YaHei",sans-serif;
+  color:#effaf7;background:#283133;border:1px solid #557870;border-radius:12px;padding:12px 15px;box-shadow:0 8px 24px #0008}
+.revDecision {display:flex;align-items:center;justify-content:space-between;padding:6px 12px;background:#253632;color:var(--accent)}
+.revDecision.different {background:#3f3224;color:#ffcf96}
+.revDecision span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fields .revDecision button {flex:none;padding:4px 10px;font-size:13px}
+.evBlock:not(.evActive.whole) .evBar button span:last-child,.evActive.whole .evBar button span:first-child {display:none}
+#fields .evActive.whole .evBar button {background:#94e0cc24;color:var(--accent)}
+.evSelection small {display:block;margin-top:6px}
+.sourceRow.revBase span::before {content:'原版';color:var(--accent);font-size:12px;padding:2px 5px;
+  background:#94e0cc19;border-radius:5px;margin-right:6px}
+.revBar span,.revHeader span,.revHint {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.revBar span,.revHeader span {flex:1}
+.revBar select,.revTools select {max-width:38%;min-width:0;width:auto;padding:7px;font-size:13px}
+.revTools select {max-width:68%;flex:1}
+.revTools select:last-child {flex:none;width:85px;margin-left:auto}
+.revTools b {color:var(--accent);font-size:14px}
+.revEmpty {display:grid;place-items:center;color:#c1c9cb;text-align:center;min-height:230px;
+  padding:22px;border:1px dashed #495156;border-radius:14px;background:#17191b}
+.revCompare {display:grid;grid-template-columns:clamp(204px,22%,270px) minmax(0,1fr);height:min(62vh,650px);
+  background:#141619;border:1px solid #363b3f;border-radius:14px;overflow:hidden;grid-template-rows:100%}
+.revLeft,.revMain,.revPanel {display:flex;flex-direction:column;min-height:0;min-width:0}
+.revLeft {background:#1e2024;border-right:1px solid #35383b}
+.revSummary,.revTools {padding:10px 14px;min-height:57px;border-bottom:1px solid var(--line)}
+.revSummary {display:flex;align-items:center;font-weight:600}
+.revList {overflow:auto;scrollbar-width:thin}
+#fields .revList button {display:grid;gap:5px;width:100%;background:transparent;padding:14px 15px;text-align:left;
+  grid-template-columns:minmax(0,1fr);font-size:13px;border-radius:0;border-bottom:1px solid var(--line)}
+.revList strong {display:-webkit-box;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.revList small {color:#b1babf;font-size:12px}
+#fields .revList button:hover {background:#ffffff08}
+#fields .revList button.active {box-shadow:inset 3px 0 var(--accent);color:var(--accent);background:#94e0cc10}
+.revColumns {flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:0;grid-template-rows:100%}
+.revPanel+.revPanel {border-left:1px solid #35383b}
+.revHeader {padding:10px 14px;font-size:12px;background:#1c2023;color:#adb4bc;gap:7px}
+.revHeader strong {color:var(--accent)}
+.revPanel:first-child .revHeader strong {color:#efc493}
+.revPanel .evPages {padding:12px;flex:1}
+.revPanel .evBlock {padding:10px 12px}
+.revPanel:first-child .evLine {cursor:text}
+.revPanel:first-child .evActive,.revPanel:first-child .revChanged {background:#efc4930e;border-color:#876744}
+.revPanel:first-child mark {background:#efc493;color:#241e16}
+.revPanel:first-child .evRect {box-shadow:0 0 0 2px #f9c991;background:#ffc37c1a}
+.revPanel .revChanged {background:#94e0cc0e;border-color:#517c72}
+.revHint {margin-right:auto;color:var(--accent);font-size:13px;max-width:53%}
+#buttons:has(.revHint) button {white-space:nowrap;flex-shrink:0}
+@media(max-width:950px),(max-height:670px) {
+  #dialog:has(.revBox) {padding:12px}
+  .revPanel .evPages {padding:5px}
+  .revSummary,.revTools {padding:6px 9px;min-height:47px}
+  .revCompare {height:57vh}
+  .revBar,.revTools {gap:6px}
+  .revBar {margin-bottom:8px}
+  .revHint {max-width:38%}
+  .revPanel .evBlock {padding:6px 8px}
+  .revHeader {padding:8px}
+}

@@ -1,0 +1,155 @@
+import assert from 'node:assert/strict'
+import {randomUUID} from 'node:crypto'
+import {readFileSync} from 'node:fs'
+import {drop} from './exchange.mjs'
+const b=(p,name)=>p.getByRole('button',{name,exact:true})
+const label=(p,name)=>p.getByLabel(name,{exact:true})
+const shot=(p,n)=>p.screenshot({path:'build/studio-'+n+'.png'})
+const closed=p=>p.waitForSelector('#dialog',{state:'hidden'})
+const call=(p,op,data)=>p.evaluate(q=>window.request(q),{token:-912,op,...data})
+const done=async p=>{await p.click('#buttons .primary');await closed(p)}
+
+async function seed(p){
+  const data=[['白帆港','地点',null],['驿站','地点',null],['通车','事件',300],['封山','事件',400],['粮仓','组织',null]]
+  for(let i=0;i<30;i++)data.push(['来信 '+(i+1),'事件',400])
+  const nodes=data.map(([title,kind,y])=>({id:randomUUID(),kind,title,body:'记事 · '+title,details:y?{when:'世界历 '+y+' 年'}:{}}))
+  const placements=nodes.map((n,i)=>({nodeId:n.id,x:[-300,300,-300,300,0][i]??i*300,y:[-100,-100,110,110,0][i]??920}))
+  const links=[{id:randomUUID(),from:nodes[0].id,to:nodes[1].id,label:'补给'}]
+  const r=await call(p,'create',{graph:{name:'松岬档案',nodes,placements,links}})
+  assert.ok(r.result,r.error)
+  await p.reload()
+  await p.click('.open')
+  await p.waitForSelector('.node')
+  await p.fill('#draft','绝不公开的虚构临时草稿')
+}
+
+async function eras(p,replies){
+  await p.locator('.node b:text-is("封山")').click()
+  await p.locator('.node b:text-is("通车")').click({modifiers:['Shift']})
+  await p.click('#eraSelected')
+  await label(p,'年代名称').fill('通商期')
+  assert.match(await p.innerText('.optReceipt'),/100 年/)
+  await shot(p,'era')
+  await p.click('#buttons .primary')
+  await p.waitForSelector('.chronBook')
+  await p.click('.eraCluster:text("31 件")')
+  assert.equal(await p.locator('.chronRow').count(),31)
+  await shot(p,'dense')
+  await p.check('.chronBook .optCheck:has-text("调整年份") input')
+  await label(p,'调整年份 封山').fill('405')
+  const dialogs=[]
+  p.on('dialog',d=>{dialogs.push(d.message());d.accept()})
+  await p.locator('.chronRow').filter({hasText:'封山'}).getByText('改年').click()
+  await p.waitForSelector('.eraJump:text("105 年")')
+  assert.ok(dialogs.some(v=>v.includes('通商期')))
+  await b(p,'放在画布').click()
+  await closed(p)
+  await p.waitForSelector('.timeSheet')
+  assert.equal(replies.get('change').graph.studio.eras[0].end,405)
+  await p.click('#timeline')
+  await p.click('#undo')
+  await p.waitForSelector('#redo:enabled')
+  assert.equal(replies.get('undo').graph.studio.sheets.length,0)
+  await p.click('#redo')
+  await p.waitForSelector('.timeSheet')
+  console.log('PASS U04 reverse event pair, 31 simultaneous events, linked year preview, panel, undo/redo')
+}
+
+async function cards(p,replies){
+  await p.keyboard.press('Control+k')
+  await label(p,'查找世界内容').fill('白帆港')
+  await p.locator('.studioRow button').first().click()
+  await p.click('.studyCard button:text-is("扩展字段")')
+  await label(p,'新增字段名称').fill('港印')
+  await b(p,'添加字段').click()
+  await label(p,'港印').fill('海燕')
+  await p.check('.studioPrefs .optCheck input')
+  await done(p)
+  await p.waitForSelector('.studyCard p:text("海燕")')
+  await shot(p,'archive')
+  await p.click('#studioPanel button:text-is("放在画布")')
+  await p.waitForSelector('.cardSheet')
+  const first=replies.get('change')
+  const h=p.locator('.cardSheet .sheetHead b')
+  const r=await h.boundingBox()
+  await p.mouse.move(r.x+20,r.y+10);await p.mouse.down()
+  await p.mouse.move(r.x+105,r.y+36,{steps:6});await p.mouse.up()
+  await p.waitForFunction(x=>Math.abs(parseFloat(document.querySelector('.cardSheet').style.left)-x)>50,
+    first.graph.studio.sheets[1].x)
+  await p.waitForTimeout(220)
+  assert.notEqual(replies.get('change').revision,first.revision)
+  await p.click('.cardSheet button:text-is("定位原卡")')
+  await p.click('#relateOnly')
+  await p.waitForSelector('.outOfFocus')
+  await p.click('#returnRelated')
+  assert.equal(await p.locator('.outOfFocus').count(),0)
+  await p.click('#studioFav')
+  await label(p,'筛选对象表').fill('白帆港')
+  await label(p,'编辑列').selectOption('自定·港印')
+  await label(p,'白帆港 · 港印').fill('双燕')
+  await done(p)
+  assert.equal(replies.get('change').graph.nodes[0].details['自定·港印'],'双燕')
+  console.log('PASS U01-03 shelf search, template, live drag, one hop and same-record register')
+}
+
+async function publication(p,replies){
+  await p.click('#backToSheet')
+  await p.locator('.cardSheet button:text-is("定位原卡")').click()
+  await p.click('#inspector .inspectEdit')
+  await p.fill('textarea[name=body]','补给站在 @驿')
+  await p.locator('.inlineMention button').first().click()
+  await done(p)
+  assert.equal(replies.get('change').graph.studio.mentions.length,1)
+  await p.keyboard.press('Control+k')
+  await b(p,'读者版').click()
+  assert.ok(await p.isDisabled('#buttons .primary'))
+  await p.locator('.editionList label').first().click()
+  await p.check('#buttons input')
+  await p.selectOption('.edition select','night')
+  assert.ok(await p.isDisabled('#buttons .primary'))
+  await p.check('#buttons input')
+  await shot(p,'reader')
+  await done(p)
+  const page=readFileSync(replies.get('readerPage'),'utf8')
+  assert.match(page,/白帆港/)
+  assert.doesNotMatch(page,/来信|海燕|双燕|驿站|私有|<script/)
+  await b(p,'读者版').click()
+  await p.selectOption('#buttons select','share')
+  await p.locator('.editionList label').first().click()
+  await p.check('#buttons input')
+  await done(p)
+  const md=readFileSync(replies.get('share'),'utf8')
+  assert.match(md,/白帆港/)
+  assert.doesNotMatch(md,/绝不公开|来信|海燕|双燕|驿站/)
+  assert.equal(await p.inputValue('#draft'),'绝不公开的虚构临时草稿')
+  const id=replies.get('change').id
+  const backup=(await call(p,'testRejectionBackup',{id})).result
+  await p.reload()
+  await p.click('#resumeWorld')
+  await p.waitForSelector('.cardSheet')
+  await drop(p,backup)
+  await p.waitForSelector('.tab:nth-child(2)')
+  assert.deepEqual(replies.get('dropBackup').graph.studio,replies.get('change').graph.studio)
+  await p.setViewportSize({width:840,height:560})
+  await p.keyboard.press('Control+k')
+  await b(p,'历史年表').click()
+  await shot(p,'narrow')
+  assert.ok(await p.evaluate(()=>document.querySelector('#buttons').getBoundingClientRect().bottom<=innerHeight))
+  console.log('PASS U05/07 text references, reader opt-in, private draft, resume, full backup and narrow yearbook')
+}
+
+export async function studio(p,calls,replies){
+  p.setDefaultTimeout(6000)
+  p.on('pageerror',e=>console.error(e.message))
+  try{
+    await seed(p)
+    await eras(p,replies)
+    await cards(p,replies)
+    await publication(p,replies)
+    assert.ok(!calls.some(op=>/assistant|dsh|geography|tool/i.test(op)))
+  }catch(e){
+    await shot(p,'error')
+    console.error((await p.innerText('body')).slice(-340))
+    throw e
+  }
+}

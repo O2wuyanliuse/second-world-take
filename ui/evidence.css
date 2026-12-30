@@ -1,0 +1,78 @@
+#dialog:has(.evReader,.evClaims) {width:min(1120px,96vw);max-height:96vh;background:#1c1e21}
+#dialog:has(.evClaims) {width:min(700px,94vw)}
+#fields:has(.evReader,.evClaims) {grid-template-columns:minmax(0,1fr)}
+#dialog:has(.evReader,.evClaims) #heading {min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.evReader,.evClaims {border:1px solid var(--line);border-radius:14px;background:#151719;overflow:auto}
+.evReader {display:grid;height:min(67vh,670px);grid-template-columns:minmax(0,1fr) clamp(285px,33%,365px);
+  grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.evVersion {grid-column:1/-1;font-size:14px;color:var(--accent);padding:12px 20px;
+  white-space:nowrap;text-overflow:ellipsis;overflow:hidden;border-bottom:1px solid var(--line)}
+.evSide,.evPages,.evClaims {scrollbar-width:thin;scrollbar-color:#445151 transparent;overscroll-behavior:contain}
+.evSide,.evPages {overflow:auto;min-width:0;padding:18px}
+.evSide {border-left:1px solid var(--line);background:#202226}
+.evSide>*+*,.evCard>*+*,.evBacklinks>*+* {margin-top:10px}
+.evBar {display:flex;align-items:center;gap:8px;justify-content:space-between}
+.evBar>* {min-width:0}
+.evBar>button:last-child,.sourceTop .evOpen {flex:none}
+#fields .evBar button,#fields .evPages button {font-size:13px;padding:6px 10px}
+.evBlock,.evCard {border-radius:10px;padding:13px 17px;border:1px solid transparent}
+.evBlock+.evBlock,.evCard+.evCard {margin-top:7px}
+.evLine {white-space:pre-wrap;user-select:text;line-height:1.95;cursor:text;margin-top:5px;color:#dedfe3}
+.evLine mark {background:#99e0cb;color:#112922;border-radius:3px}
+.evBlock:hover {background:#ffffff05}
+.evBlock.evActive,.evCard.evActive {border-color:#517c72;background:#91dec409}
+.evSelection {padding:10px 12px;border-radius:9px;background:#8dd9bd12;color:var(--accent);font-size:14px}
+.evSelection div {margin-top:6px;color:#e3e9e8;max-height:92px;overflow:auto;user-select:text}
+.evBacklinks {padding:9px 0 16px;border-bottom:1px solid var(--line);font-size:14px}
+#fields .evSide textarea {min-height:74px;height:86px;resize:vertical}
+#fields .evSide :is(textarea,select) {width:100%;font-size:14px;padding:9px}
+#fields .evSide .primary {background:var(--accent);color:#162421;width:100%;justify-content:center;font-weight:600}
+#fields .evSide .primary:disabled {background:#303837;color:#a9c9c1;opacity:1}
+.evClaims {padding:15px;max-height:60vh}
+.evCard {background:#202327}
+#fields .evJump,.evEntry {flex:1;display:grid;gap:3px;text-align:left;justify-items:start;min-width:0}
+.evEntry {width:100%;padding:10px 12px;background:#8edfc710;color:var(--accent);font-size:13px}
+.evEntry span,.evJump span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;color:#e2e6e6}
+.evJump small {color:var(--accent);text-align:left}
+.evJump,.evEntry {grid-template-columns:minmax(0,1fr)}
+.evPicker {display:grid;gap:6px;margin-top:10px;grid-template-columns:minmax(0,1fr)}
+.evPicker button {text-align:left;overflow-wrap:anywhere}
+.evBoard {position:relative;cursor:crosshair;touch-action:none;user-select:none;margin-top:14px}
+.evBoard img {display:block;width:100%;pointer-events:none}
+.evRect,#fields .evBoard .evSpot {position:absolute;border-radius:0;padding:0;min-height:0;min-width:0}
+#fields .evBoard .evSpot {outline:1px dashed #f0d499;background:#ffd37215;cursor:crosshair}
+.evRect {box-shadow:0 0 0 2px #8cfddd,0 0 0 3px #18261f;background:#6ae7b922;pointer-events:none;z-index:2}
+@media(max-height:680px) {
+  #dialog:has(.evReader,.evClaims) {padding:12px}
+  .evReader {height:60vh}
+  .evSide,.evPages {padding:10px}
+}
+#dialog:has(.layerEditor,.decisionBox) {width:min(770px,94vw);max-height:95vh}
+#fields:has(.layerEditor,.decisionBox) {grid-template-columns:minmax(0,1fr)}
+.layerEditor,.decisionBox {max-height:64vh;overflow:auto;padding:0 10px 5px 0;scrollbar-width:thin}
+.layerGroup {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+  margin:14px 0;padding:14px;background:#181b1e;border:1px solid #34383b;border-radius:14px}
+.layerGroup strong,.layerGroup label:has(textarea) {grid-column:1/-1}
+.layerGroup strong,.layerTags b,.chapterView small,.decisionRecord strong {color:var(--accent)}
+#fields .layerEditor textarea {min-height:64px;resize:vertical}
+#fields .layerEditor label,#fields .decisionBox label {font-size:13px;min-width:0}
+#fields .layerEditor :is(input,select,textarea),#fields .decisionBox :is(select,textarea) {width:100%;min-width:0;font-size:14px;padding:9px}
+#fields .layerEditor .layerReview {display:flex;align-items:center;width:fit-content;gap:8px;margin:8px 0}
+#fields .layerReview input {width:16px;height:16px;accent-color:var(--accent)}
+.layerActions,.layerTags {display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.layerTags span,.layerTags b,.layerTags em {padding:3px 8px;background:#ffffff08;border-radius:6px}
+.layerTags em {color:#f2ca8b;font-style:normal}
+.layerTags b {background:#8ae9ce14}
+.layerDetails {color:#b7c8cb;cursor:default;font-size:13px;user-select:text}
+.layerDetails summary {cursor:pointer;user-select:none}
+.layerFacts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;
+  padding:12px;margin-top:9px;background:#16181a;border-radius:9px;color:#eef1f0;white-space:pre-wrap}
+.layerFacts small {display:block;font-size:12px;color:#9faeae}
+.decisionRecord {padding:12px;margin-top:10px;background:#16181a;border-radius:8px}
+.decisionRecord button {text-align:left;max-width:100%;overflow-wrap:anywhere}
+.layerActions button:last-child {margin-left:auto;color:#ecada5}
+.decisionBox>*+*,.chapterView>div {margin-top:14px}
+.chapterView .evCard p {margin:4px 0}
+@media(max-width:850px){.layerGroup {grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.inspectorHeading .evEntry.compact {display:inline-flex;width:auto;flex:none;color:var(--accent)}

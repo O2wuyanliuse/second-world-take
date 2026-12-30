@@ -1,0 +1,139 @@
+/* Buttons have a resting surface. A pressed tool and keyboard focus can coexist. */
+:root {
+  --control:color-mix(in srgb,var(--raised),white 8%);
+  --rim:color-mix(in srgb,var(--raised),white 23%);
+  --hover:color-mix(in srgb,var(--raised),white 16%);
+  --commit:color-mix(in srgb,var(--raised),var(--accent) 23%);
+  --action-edge:color-mix(in srgb,var(--raised),var(--accent) 60%);
+}
+#app:has(#editor[hidden]) .worldCommands {display:none}
+#app {--menu-left:18px;--menu-bottom:18px;--menu-height:42px}
+#library aside {padding-bottom:calc(var(--menu-height) + var(--menu-bottom) + 12px)}
+#moreHub {
+  position:fixed;left:var(--menu-left);bottom:var(--menu-bottom);z-index:7;
+  height:var(--menu-height);padding-inline:15px;gap:9px;
+  color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;
+}
+#moreHub:enabled:hover,#moreHub[aria-expanded=true] {background:var(--control);border-color:var(--rim)}
+#moreHub[aria-expanded=true] .icon {color:var(--accent)}
+#moreMenu {
+  --clearance:calc(var(--menu-bottom) + var(--menu-height) + 8px);
+  position:fixed;inset:auto auto var(--clearance) var(--menu-left);margin:0;
+  width:min(288px,calc(100vw - 36px));max-height:calc(100dvh - var(--clearance) - 12px);
+  padding:6px;border:1px solid var(--line);border-radius:15px;background:var(--raised);
+  color:var(--ink);box-shadow:0 20px 52px #0007;overflow:auto;scrollbar-width:thin;
+}
+#moreMenu section {display:grid;padding:5px;gap:2px}
+#moreMenu section+section {border-top:1px solid var(--line)}
+#moreMenu small {padding:4px 10px}
+#moreMenu button {justify-content:flex-start;gap:12px;padding:8px 10px;font-weight:400}
+#moreMenu button .icon {width:16px;height:16px;color:var(--dim)}
+#moreMenu button:enabled:hover,#moreMenu button:focus-visible {background:var(--control)}
+
+#updates summary,#updates label {display:flex;align-items:center;gap:12px;cursor:pointer;padding:8px 10px;border-radius:8px}
+#updates summary .icon {width:16px;height:16px;color:var(--dim)}
+#updates summary::after {content:'';width:6px;height:6px;margin-left:auto;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}
+#updates[open] summary::after {transform:rotate(225deg)}
+#updates summary:hover {background:var(--control)}
+.updateOptions {background:var(--base);padding:6px 4px 12px;margin-top:4px;border-radius:10px}
+#updates p {font-size:12px;color:var(--dim);padding:2px 10px;line-height:1.65}
+#updates #updateStatus {padding-top:7px;color:var(--ink)}
+#offlineUpdates {
+  appearance:none;width:38px;height:22px;padding:2px;border:1px solid var(--rim);margin:0 0 0 auto;
+  border-radius:12px;background:var(--control);cursor:pointer;
+}
+#offlineUpdates::before {content:'';display:block;width:16px;height:16px;border-radius:50%;background:var(--dim)}
+#offlineUpdates:checked {background:var(--selected);border-color:var(--action-edge)}
+#offlineUpdates:checked::before {transform:translateX(16px);background:var(--accent)}
+#app #updates :is(input,summary):focus-visible {outline:2px solid var(--focus);outline-offset:1px}
+#app header :is(#studioHub,#assistHub) {
+  font-size:14px;background:none;color:var(--ink);font-weight:500;border:none;gap:7px;
+  padding:7px 10px;border-radius:8px;
+}
+#app header :is(#studioHub,#assistHub):is(:hover,[aria-expanded=true]) {background:var(--control)}
+#toolbar {background:var(--bar);border-color:var(--line)}
+#toolbar :is(#undo,#redo) {background:none;color:var(--ink)}
+#toolbar button:not(:disabled):hover,.rail button:enabled:hover {background:var(--control)}
+#toolbar #timeline[aria-expanded=true],.rail #linkMode.active {background:var(--selected);color:var(--accent)}
+#toolbar #locate {margin-left:5px}
+#app #toolbar #worldName {max-width:28vw}
+#app #toolbar #saved {max-width:none;flex:none;gap:5px;font-size:12px}
+#toolbar #saved::before {content:'';width:6px;height:6px;background:var(--link);border-radius:50%}
+#toolbar #saved[data-state=pending]::before {background:transparent;border:1px solid var(--accent)}
+#toolbar #saved[data-state=failed] {color:var(--warning)}
+#toolbar #saved[data-state=failed]::before {background:currentColor}
+#toolbar #saved:enabled {background:var(--control)}
+#toolbar #saved[data-state=pending] {color:var(--accent)}
+#app #inspector :is(.objectActions,.inspectorHeading) button:not(.kindFolder),
+#app #timeDock button:not(.yearMark),
+#app #hero .actions button,#app #firstUseGuide .guideButtons button,
+#dialog #buttons button,#dialog #fields button:where(:not(.eraBlock,.eraCluster,.sheetLine,.eventLocate,.inlineMention button,.readerPage button,.studioPrefs button,.danger)),
+#app #compose #submit,#app #selection button,#studioPanel .studioActions button {
+  background:var(--control);color:var(--ink);font-weight:500;border-radius:8px;
+  box-shadow:inset 0 0 0 1px var(--rim);border:none;
+}
+#dialog #fields :is(.mapPanel,.seedPanel,.historyStart) button,#dialog #buttons button {
+  justify-content:center;line-height:1.45;font-size:14px;font-weight:500;min-height:34px;
+}
+#dialog #fields .mapDock>button {justify-content:start}
+#dialog #fields .mapDock>button::after {content:'';border:solid var(--dim);border-width:1px 1px 0 0;width:5px;height:5px;transform:rotate(45deg);margin-left:auto}
+#dialog #fields .mapPanel summary {color:var(--ink);font-size:14px;font-weight:500}
+#dialog #fields .mapPanel details {border-color:var(--rim);background:var(--panel);border-radius:8px}
+#dialog #fields .mapPanel summary:hover {color:var(--focus)}
+#dialog #fields .mapModes {align-items:center}
+.mapModes small {padding-inline:6px;color:var(--dim)}
+#dialog #fields .mapTime b,.historyStart small {color:var(--dim)}
+#dialog #fields .historyStart {gap:14px;padding:29px 18px;background:var(--panel);border-color:var(--line)}
+#dialog #fields .historyStart button {min-width:min(270px,100%);padding:10px 14px}
+#dialog #buttons button {padding:8px 16px}
+#dialog #buttons {flex-wrap:wrap;gap:8px}
+#dialog #buttons .danger {color:#ffb2a5}
+#dialog #buttons button.primary,#app #compose #submit,#app #inspector .inspectEdit {
+  color:var(--ink);background:var(--commit);box-shadow:inset 0 0 0 1px var(--action-edge);
+}
+#app #inspector :is(.objectActions,.inspectorHeading) button:enabled:hover,
+#app #timeDock button:enabled:hover:not(.yearMark),
+#app #hero .actions button:enabled:hover,#app #firstUseGuide .guideButtons button:enabled:hover,
+#dialog #buttons button:enabled:hover,#dialog #fields button:enabled:hover:not(.readerPage button,.danger),
+#app #compose #submit:enabled:hover,#app #selection button:enabled:hover,#studioPanel .studioActions button:enabled:hover {
+  background-color:var(--hover);color:var(--ink);
+}
+#dialog #fields button:is([aria-pressed=true],.chosen,.active,.current):not(.studioPrefs button) {
+  background:var(--selected);color:var(--focus);box-shadow:inset 0 0 0 1px var(--action-edge),inset 0 -3px var(--accent);
+}
+#dialog #fields .mapModes button[aria-pressed]::before {
+  content:'';width:6px;height:6px;border:1px solid var(--dim);border-radius:50%;
+}
+#dialog #fields .mapModes button[aria-pressed=true]::before {border-color:var(--accent);background:var(--accent)}
+#dialog #buttons button[aria-busy=true]::after {content:'…' / '';font-weight:bold}
+#dialog #buttons button:disabled,#dialog #fields button:disabled {opacity:.5;cursor:not-allowed}
+#dialog #fields button:enabled:active,#dialog #buttons button:enabled:active,#app button:enabled:active {
+  box-shadow:inset 0 0 0 2px var(--link);background-color:var(--base);
+}
+#dialog :is(#buttons,#fields) button:focus-visible,#app button:focus-visible,#assistMenu button:focus-visible,
+#dialog #dismiss:focus-visible,#dialog #fields :is(summary,input,select,textarea):focus-visible {
+  outline:2px solid var(--focus);outline-offset:-4px;
+}
+#dialog #heading:focus {outline:none}
+#dialog #fields button[aria-busy=true],#dialog #buttons button[aria-busy=true] {cursor:progress;opacity:1}
+#app .node.chosen {border-color:var(--accent);box-shadow:0 0 0 3px var(--halo)}
+#stage.moving .node.chosen,.worldSheet.moving {box-shadow:0 10px 26px #0008,0 0 0 2px var(--accent);cursor:grabbing}
+#stage.moving .pin {visibility:hidden}
+#dragLabel {background:var(--selected);color:var(--ink)}
+#toast {max-width:min(520px,78vw);overflow-wrap:anywhere}
+@media(max-height:680px) {
+  #app {--menu-bottom:12px;--menu-height:38px}
+  #moreMenu section {padding:3px}
+  #moreMenu button,#updates summary,#updates label {padding-block:5px}
+}
+@media(max-width:960px) {
+  #app {--menu-left:12px}
+  #app:has(#editor:not([hidden])) #moreHub {width:42px;font-size:0;padding:0;gap:0}
+  #app #toolbar #worldName {max-width:17vw}
+  #app header :is(#studioHub,#assistHub) {padding-inline:7px}
+  #dialog #buttons button {padding:6px 10px}
+}
+@media(max-height:660px) {
+  #dialog #fields :is(.mapPanel,.seedPanel) button,#dialog #buttons button {font-size:13px;min-height:28px}
+  #dialog #fields .historyStart {padding-block:15px}
+}

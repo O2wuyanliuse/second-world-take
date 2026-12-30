@@ -1,0 +1,35 @@
+/* Opt-in setup leaves the world toolbar unchanged. Only the inner body scrolls on small displays. */
+#assistantSetup {flex-shrink:0}
+#assistantSetup span {border-left:1px solid #404348;padding-left:10px;color:var(--accent)}
+#dialog:has(.setup) {width:min(624px,94vw);max-height:94vh}
+#form:has(.setup) {display:flex;flex-direction:column;max-height:calc(94vh - 46px)}
+#fields:has(.setup) {overflow:auto;scrollbar-width:thin;grid-template-columns:minmax(0,1fr);padding-right:4px}
+.setup {display:grid;gap:13px;min-width:0;align-content:start}
+.setup small {line-height:1.65;color:#abb4bd}
+.setupLead {background:#94e0cc10;color:var(--accent);border-radius:10px;padding:11px 14px}
+.noticeTopic {display:grid;grid-template-columns:24px 76px 1fr;gap:9px;align-items:baseline}
+.noticeTopic span {color:var(--accent);font-size:12px;font-variant-numeric:tabular-nums}
+#fields .noticeTopic p,#fields .setupRoute p {line-height:1.7;font-size:13px;margin:0}
+#fields .setupCheck {display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);
+  color:#e1e7e9;padding-top:14px;cursor:pointer}
+.setupCheck input {width:17px;height:17px;accent-color:var(--accent);margin:0;flex:none}
+.setupCheck input:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.setupHost {display:grid;gap:5px 8px;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  border:1px solid #3a524e;background:#94e0cc08;border-radius:12px;padding:12px 14px}
+.setupHost b {color:var(--accent);margin-right:12px}
+.setupStatus {white-space:pre-line;line-height:1.65;color:#b9c5cd;font-size:13px}
+.setupStatus:empty {display:none}
+.setupHost .setupStatus {grid-column:1/-1}
+.setupGrid {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.setupGrid label {min-width:0}
+.setupVersion,.setupTools {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#fields .setup button {font-size:13px;color:#c5dedb;padding:7px 11px}
+.setupRoute {display:grid;gap:6px;border-left:2px solid #749e99;padding:2px 12px}
+.setupTools button:last-child {margin-left:auto}
+#fields .setupPreview textarea {height:clamp(180px,45vh,470px);line-height:1.75;font-size:14px;
+  padding:14px;resize:none;scrollbar-width:thin}
+@media (max-height:680px) {
+  .setup {gap:9px}
+  .setupHost {padding:8px 12px}
+  #form:has(.setup) footer {margin-top:10px}
+}

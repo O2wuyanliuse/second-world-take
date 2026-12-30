@@ -1,0 +1,134 @@
+#toolbar #discussion[data-pending]:not([data-pending=""]) {background:#94e0cc17;color:var(--accent)}
+#discussion[data-pending]:not([data-pending=""])::after {content:attr(data-pending);background:#94e0cc;color:#10221f;font-weight:700;border-radius:10px;padding:0 6px;font-size:12px}
+#buttons .dsPeek {background:#253f3b;color:#a5ebda}
+.dsProcessed {display:flex;flex-direction:column;gap:8px}
+.dsDone {padding:9px 12px;border-radius:8px;background:#202529;overflow-wrap:anywhere}
+#fields .dsDone button {color:var(--accent);padding:4px 8px;margin-left:8px}
+#fields .dsRaw summary {padding:3px 0}
+#fields .dsReceipt {max-height:4em}
+#fields .dsReceipt button {border:1px solid #44776d}
+#fields button.dsReviewNow {justify-self:start;color:#a5ebda;background:#253f3b}
+#fields .dsBar [aria-pressed=true] {background:#253f3b}
+#fields .dsBar {flex-wrap:wrap;min-height:fit-content}
+/* T18.1 双栏。操作始终可见，原文和排版阅读分开滚动。 */
+#dialog:has(.dsLayout) {width:min(1240px,96vw);height:min(910px,94vh);max-height:94vh;background:#1b1d20;padding:18px 22px}
+#form:has(.dsLayout) {display:flex;flex-direction:column;height:100%;min-height:0}
+#fields:has(.dsLayout) {margin-top:10px;min-height:0;flex:1;grid-template: minmax(0,1fr) / minmax(0,1fr)}
+#form:has(.dsLayout,.dsStandalone,.mdBox,.rt) #buttons {flex-wrap:wrap}
+#form:has(.dsLayout) footer {margin-top:10px}
+#form:has(.dsLayout) #formError {max-height:10vh;overflow:auto}
+#dialog:has(.dsStandalone) {width:min(700px,95vw);max-height:95vh}
+#fields:has(.dsStandalone) {grid-template-columns:minmax(0,1fr)}
+
+.dsLayout {display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px 16px}
+.dsLayout,.dsContext,.ds,.dsPackage {min-width:0;min-height:0;overflow-wrap:anywhere}
+.dsHow {grid-column:1/-1;border:1px solid #324a46;background:#182725;border-radius:11px;padding:9px 14px}
+.dsHow summary {cursor:pointer;color:#9ee8d4;font-size:13px}
+.dsHow ol {display:flex;flex-wrap:wrap;gap:6px 20px;margin:9px 0 0;padding:0;color:#d1dedc;list-style:none;counter-reset:flow}
+.dsHow li {font-size:13px;display:flex;align-items:center;gap:7px}
+.dsHow li:before {counter-increment:flow;content:counter(flow);display:grid;place-items:center;background:#33524d;color:#b2f6e4;width:21px;height:21px;border-radius:50%}
+.ds,.dsContext {display:flex;flex-direction:column;background:#131518;border:1px solid #34373b;border-radius:14px;padding:14px;gap:10px}
+.dsContext {background:#181a1d}
+.dsStandalone {height:min(62vh,660px)}
+.dsPackage {display:flex;flex-direction:column;flex:1;gap:9px}
+.ds h3,.dsContext h3,.dsContext h4 {margin:0;font-size:15px;line-height:1.6}
+.dsContext h4 {font-size:13px;color:var(--accent);margin:12px 0 6px}
+.ds small,.dsContext small {font-size:12px;color:#acb4be}
+.dsStream,.dsContextPreview,.dsThread {flex:1;overflow:auto;min-height:0;scrollbar-width:thin;overscroll-behavior:contain;user-select:text}
+.dsStream:has(.dsMessages:empty) {padding:20px 12px}
+.dsStream>h3 {font-size:18px;color:#b4e9df;margin-bottom:6px}
+.dsStream>p {margin:6px 0}
+.dsRow,.dsActions,.dsBar,.dsTabs,.dsExports,.dsQuestion {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dsBar,.dsTabs {min-height:34px;padding-bottom:7px;border-bottom:1px solid #ffffff12}
+.dsBar .icon {color:var(--accent)}
+.dsStatus {margin-left:auto}
+.dsRow b {font-size:13px;color:#cdb9fd}
+.dsAuthor .dsRow b {color:var(--accent)}
+#fields :is(.ds,.dsContext) button {justify-content:center;padding:7px 11px;font-size:13px}
+#fields .dsRow button,#fields .dsBar button,#fields .dsMessage button,#fields .dsArticle button,#fields .dsQuestion button {padding:4px 7px;color:var(--accent);font-size:12px;background:transparent}
+#fields .dsMessage button:hover,#fields .dsArticle button:hover,#fields .dsBar button:hover {background:#ffffff12}
+#fields .dsRow button {margin-left:auto}
+.dsMessages,.dsProposals {display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.dsProposals:not(:empty) {margin-top:12px}
+.dsMessage,.dsProposal {border:1px solid #33373c;background:#1d2024;border-radius:11px;padding:9px 12px;min-width:0}
+.dsMessage.current,.dsArticle.current {border-color:#498277}
+.dsMessage.dsAuthor {background:#192523}
+#fields .dsMessage textarea {min-height:42px;resize:vertical;line-height:1.65;font-size:14px;width:100%;border-color:transparent;background:transparent;padding:2px 0;color:#eceff2}
+#fields .dsMessage textarea:focus {border-bottom-color:var(--accent)}
+.dsProposal {background:#192725;border-color:#36544f;display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+.dsProposal select {width:88px;padding:6px 10px}
+.dsProposal p {max-height:160px;overflow:auto}
+.dsProposal .dsState {color:#ffc68e}
+.dsProposal .dsError {color:#ffb095}
+.dsLink,.ds .dsReceipt,.dsContext .dsFeedback {color:#a9e0d4}
+.dsReceipt:empty,.dsQuestion:empty,.dsSize:empty {display:none}
+.dsReceipt {max-height:3.2em;overflow:auto}
+.dsCompose {display:grid;gap:8px}
+#fields .dsCompose textarea {min-height:66px;resize:none;line-height:1.6}
+.dsCompose .dsActions button:last-child {margin-left:auto}
+.dsDraftHint:empty {display:none}
+.dsRaw summary {font-size:12px;color:#b7c9c6;cursor:pointer}
+.dsRaw[open] summary {margin-bottom:4px}
+.dsEditLinks {grid-column:1/-1;min-width:0}
+.dsEditLinks summary {cursor:pointer;color:var(--accent);padding:8px 0}
+.dsEditLinks .dsAssociate small {color:#adbcb8}
+.dsAssociate {border-block:1px solid #35433f;padding:8px 0;margin:4px 0}
+.dsAssociate>b {font-size:13px;color:var(--accent);margin-right:10px}
+.dsChoices {display:grid;gap:3px;max-height:146px;overflow:auto;margin:6px 0 0}
+#fields .dsChoices label {display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1.45fr);gap:8px;cursor:pointer;background:#141c1c;padding:6px 8px;border-radius:6px}
+#fields .dsChoices label:has(:checked) {background:#223f39}
+#fields .dsChoices label:has(:disabled) {opacity:.65;cursor:default}
+#fields .dsChoices input {width:15px;height:15px;margin:0;accent-color:var(--accent)}
+#fields .dsChoices span,#fields .dsChoices small {font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fields .dsAssociate input[type=search] {margin-top:6px;padding:5px 8px;font-size:13px}
+#fields .dsReceipt button {padding:3px 6px;margin-left:6px;color:var(--accent)}
+#fields .dsCompose textarea:focus {border-color:var(--accent)}
+#fields .dsTabs button {background:transparent;color:#abb4bf}
+#fields .dsTabs button[aria-pressed=true] {background:#28443e;color:#aff4e4;font-weight:600}
+.dsSize {color:var(--accent);font-size:13px;font-weight:500}
+#fields .dsCatalog {display:flex;align-items:center;gap:7px;font-size:13px}
+.dsCatalog input {width:15px;height:15px;accent-color:var(--accent)}
+.dsQuestion {font-size:13px;color:#ddd0ff}
+.dsContextPreview {border-radius:10px;padding:12px 14px;background:#101214}
+.dsContextPreview>textarea {height:100%;resize:none;font-size:13px;line-height:1.65}
+.dsSnapshot>small {display:block;font-size:12px}
+.dsRelation {display:flex;flex-wrap:wrap;gap:6px;font-size:13px;padding:4px 0}
+.dsRelation b {color:#95c9c0;font-weight:400}
+.dsNode {border-top:1px solid #ffffff17;padding:10px 0}
+.dsNode b {margin-right:10px}
+.dsNode small:last-child {display:block;font-size:11px;color:#939da7}
+#fields .dsNode p {white-space:pre-wrap;margin:3px 0;font-size:14px}
+.dsExports[inert] {opacity:.48}
+.dsExports {gap:6px}
+#fields .dsExports button {padding:8px 9px}
+#fields .dsExports button:last-child {padding:5px;background:transparent;color:#bcd1cd}
+.dsThread>small {display:block;margin-bottom:10px}
+.dsArticle {border-radius:11px;padding:10px 14px;background:#202327;border:1px solid transparent;margin:0 0 10px}
+#fields .dsArticle button {padding-left:0}
+.dsOriginal {font-size:12px;color:var(--accent);margin:7px 0 12px}
+.dsOriginal summary {cursor:pointer}
+.dsOriginal pre {white-space:pre-wrap;overflow-wrap:anywhere;padding:8px;color:#cdd7dc}
+.dsMarkdown {font-size:15px;line-height:1.85}
+.dsMarkdown h3 {font-size:18px;margin:8px 0}
+#fields .dsMarkdown p {color:#e1e6e9;margin:4px 0}
+.dsMarkdown ul,.dsMarkdown ol {margin:6px 0;padding-left:23px}
+.dsMarkdown li::marker {color:#8edbc8}
+.dsContext blockquote {margin:6px 0;padding:4px 12px;border-left:3px solid #7ab8ac;color:#b5c6c3}
+.dsMarkdown pre,.dsMarkdown code {background:#111416;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere;padding:2px 4px}
+.dsMarkdown pre {padding:10px}
+@media(max-height:680px),(max-width:1000px) {
+  #dialog:has(.dsLayout) {padding:10px 14px;height:96vh;max-height:96vh}
+  .dsLayout {gap:7px}
+  .ds,.dsContext {padding:8px;gap:6px}
+  .dsPackage {gap:5px}
+  .dsHow {padding:6px 9px}
+  #fields .dsCompose textarea {min-height:44px;height:48px;padding:6px}
+  #fields .dsExports button {padding:6px;font-size:12px}
+  .dsContext select {padding:6px}
+}
+@media(max-width:779px) {
+  .dsLayout {grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;overflow:auto}
+  .ds,.dsContext {height:max(420px,66vh)}
+  .dsHow {grid-column:auto}
+  .dsHow ol {display:grid}
+}

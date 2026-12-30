@@ -1,0 +1,108 @@
+/* A warm paper surface with dark ink. Keep photographs, map rasters and export previews independent. */
+:root[data-palette="羊皮卷"] {
+  color-scheme:light;
+  --control:#fffaf3; --rim:#b6a69a; --hover:#e6dad0; --commit:#dfcdc1; --action-edge:#90695b;
+  --focus:#623b31; --halo:#77544432; --fiber:url(paper.svg);
+  & body,& #library aside,& header,& #toolbar,& #dialog,& #moreMenu {background-image:var(--fiber)}
+  & #app #stage {background-image:radial-gradient(#61473525 .8px,transparent 1px),var(--fiber)}
+  & #app.plain #stage {background-image:var(--fiber)}
+  & #app .node,& #app .worldSheet {background:var(--panel) var(--fiber)}
+  & .node b,& .sheetHead b,& #heading,& #listTitle {font-family:Georgia,"Songti SC","SimSun",serif;font-weight:700}
+  & .node b {font-size:17px}
+  & #hero {color:#fff8f0}
+  & #hero .eyebrow {color:#ffe1ca}
+  & #app.plain #hero {background:var(--panel) var(--fiber)}
+  & #app.plain #hero::before {background:none}
+  & #app.plain #hero :is(h1,.dropHint,.eyebrow) {color:var(--ink);text-shadow:none}
+  & #app :is(button:not(.primary,.danger),button:enabled:hover,.tab,aside button,#hint,#hint h2,.objectActions button,
+    .objectLinks,.objectMeta,.inspectorField small,.inspectorHeading span,#selection span,.filter input,
+    .node small,.node p,.yearItems small,.yearTicks,.timeReadout,.markText,.sheetHead small,.sheetBody small,
+    .guideButtons button,#firstUseGuide p,#firstUseGuide,#results,.studyCover small,.studySection summary) {color:var(--ink)}
+  & #app .node small,& #app .inspectorHeading span {color:var(--accent)}
+  & #app :is(#hint h2,#hint) {text-shadow:none}
+  & #app :is(.node .pin,.objectMeta span,.inspectorHeading span,.yearItems .eventChip,.node .enterLocal,
+    .node .detach,.group button,.folded button,.studyCard .optRow button,#selection .sharedPin,
+    #firstUseGuide .clockStart,.linkPreview) {background:var(--selected);color:var(--ink);border-color:var(--line)}
+  & #app :is(.node.inspected,.node.historyMark) {outline-color:var(--accent)}
+  & #app #timeDock button:not(.yearMark),& #app #context button:hover {background:var(--control);color:var(--ink)}
+  & #app .yearMark::before {background:var(--link)}
+  & #app .yearMark.here::before {background:var(--accent);box-shadow:0 0 0 4px var(--halo)}
+  & #app #empty,& #app .tile {border-color:var(--line)}
+  & #app #saved:disabled {color:var(--dim)}
+  & #app #saved[data-state=failed] {color:var(--warning)}
+  & #app button:enabled:hover {background-color:var(--hover)}
+  & #dialog #fields .artChoices button:hover {background:var(--hover);color:var(--ink)}
+  & #app .tile .open:hover {background-color:var(--control)}
+  & #assistMenu :is(.aiTasks button,small,#aiScope),& #dialog #dismiss {color:var(--ink)}
+  & #assistMenu .aiTasks button:enabled:hover {background:var(--hover)}
+  & #dialog #fields :is(input,textarea,select,.guideIndex summary,.historyStart small,.historyStart p,.seedHeader span,
+    .seedMeta,.seedLayer small,.seedInfo,.mapPanel small,.mapPath,.eraLane b,.optCheck) {color:var(--ink)}
+  & #dialog #fields :is(input,textarea,select):not([type=range],[type=checkbox]) {background-color:var(--panel);border-color:var(--line)}
+  & #dialog #fields :is(.linkPreview,.mapVersions>.mapRow,.objectMore,.roadChart,.eventPreview,.optReceipt,
+    .discardQuestion,.timePlan,.traceView div,.studyCover,.workNav,.workList,.modelPicker,.modelResources,.rtReviewStrip) {
+    color:var(--ink);background:var(--base);border-color:var(--line);
+  }
+  & #dialog #fields .artChoices button {background:var(--panel);color:var(--ink)}
+  & #dialog #fields .artChoices button[aria-pressed=true]::after {color:white;background:var(--focus)}
+  & #dialog #fields .seedPanel {--gold:var(--accent);--seedline:var(--line)}
+  & #dialog #fields .mapPanel details {border-color:var(--line)}
+  & #dialog #buttons button.danger,& #dialog #fields button.danger {color:#922e26;background:#f9e2d8}
+  & #dialog #fields .readerPage {color-scheme:normal}
+  & #toast {background:var(--panel);color:var(--ink);border-color:var(--line)}
+  & #formError:not(:empty) {background:#f7e0d4;color:#7b2520}
+  & #app #inspector,& #app .floating,& #dialog {box-shadow:0 12px 34px #3f302332}
+  & #app #worldName::after {color:var(--dim)}
+  & #app #offlineUpdates:checked {background:var(--selected);border-color:var(--action-edge)}
+  & :is(input,textarea)::placeholder {color:var(--dim)}
+}
+
+/* Local files, revision checks and claim text share a reading surface. */
+:root[data-palette="羊皮卷"] {
+  & #dialog {background-color:var(--raised);border-color:var(--line)}
+  & #dialog #fields :is(.materials-split,.evReader,.evClaims,.revCompare,.simArea>*,.layerGroup,.layerFacts,
+    .decisionRecord,.record,.roleRows,.workLayout,.workCard,.fusionItems,.originRef,.originTarget,.scopeFact,
+    .scopeIssue,.portableStat,.portableChange,.portableMissing,.uploadRow,.brBase,.brOutput,.brEntry,
+    .rtGroup,.rtCandidate,.rtChoices label,.ds,.dsContext,.dsArticle,.dsContextPreview,.dsChoices label,
+    .dsMarkdown pre,.dsMarkdown code,.dshText,.dshAnswer,.labNodes,.labNames,.labAnswer,.toolNodes,.mdBox pre) {
+    background:var(--panel);color:var(--ink);border-color:var(--line);
+  }
+  & #dialog #fields :is(.materials-index,.materials-empty,.taskPlan,.taskBox .materials-list,.evSide,.evCard,
+    .revLeft,.revHeader,.revEmpty,.revDecision,.workVersion,.workGrant,.brImpact,.dsMessage,.dsProposal,.dsHow,
+    .dshStrip,.dshScope,.dshContext,.rtWarn,.brReason,.modelDetails,.uploadZone) {
+    background:var(--base);color:var(--ink);border-color:var(--line);
+  }
+  & #dialog #fields :is(.sourceText,.evLine,.evSelection div,.evJump span,.evEntry span,.roleRow,.imageUpload,
+    .dsStream h3,.dsHow summary,.dsHow ol,.dsMarkdown p,.dsOriginal pre,.dsQuestion,.dsRelation b,.dsRow b,.dshScope b,
+    .rtPicker strong,.layerDetails,.simCopy,.portableChange b,.scopeIssue strong,.fusionText span,.workCard .canvasSource,
+    .setupCheck,.setupStatus,.dshStrip span,.modelPicker summary,.modelResources b,.brConsequences,.sharedOwners,
+    .identityFields summary,.dsRaw summary,.dsContext blockquote,.brBatch summary,.workCard details summary) {color:var(--ink)}
+  & #dialog #fields :is(.sourceMeta label,.rtRow span,.simFacts,.layerFacts small,.rtSave,.rtEarlier,
+    .rtReturnHint,.taskStatus small,.taskEnd,.dsNode small,.setup small,.workPanel small,.dsLayout small,.dshPanel small,
+    .brBatch label,.brChange label,.fusionPanel small,.portablePanel small,.sim small,.simTopic small,.rt small,.sourceText small,
+    .revList small,.roleRow small,.seedPanel small),& #dialog #buttons small {color:var(--dim)}
+  & #dialog #fields :is(.sourceWarning,.sourceWarning small,.revPanel:first-child .revHeader strong,.revDecision.different,.seedMessage,
+    .taskRow:is([data-state=failed],[data-state=missing]) small,.layerTags em,.rtSaveBad,.rtProblems,.rtNote,.rtWarn p,
+    .labWarn,.dshWarn,.modelStatus.blocked,.dsProposal .dsError,.brError,.scopeIssue[data-kind=conflict] strong,
+    .imageUpload>small,.portableMissing,.brDecision b,.brReason strong),& #dialog #buttons .scopeHint[data-kind] {color:var(--warning)}
+  & #dialog #fields :is(.evSelection,.sourceRow.active,.evBlock.evActive,.evCard.evActive,.revChanged,.revDecision,
+    .rtChoices label:has(:checked),.dsChoices label:has(:checked),.fusionChoice:has(:checked),.dsAuthor) {
+    background:var(--selected);border-color:var(--action-edge);
+  }
+  & #dialog #fields :is(.evLine mark,.simCopy mark) {background:var(--accent);color:var(--panel)}
+  & #dialog #fields :is(.sourceRow.active,.evActive) {box-shadow:inset 3px 0 var(--accent)}
+  & #dialog #fields :is(.evBlock,.fusionChoice,.taskRow,.rtRow,.dsChoices label):hover {background-color:var(--hover)}
+  & #dialog #fields .sourceRow.active button {background-color:transparent;box-shadow:none}
+  & #dialog #fields .sourceRow button:hover {background-color:var(--hover)}
+  & #dialog #fields :is(.revPanel+.revPanel,.workNav,.workList,.sourceText,.identityFields,.objectMore,
+    .setupHost,.dsQuestion,.dsOriginal,.dsContext blockquote) {border-color:var(--line)}
+  & #dialog .helpCircle {border-color:var(--action-edge)}
+  & #app :is(.directoryRow span,.directoryRow .source,#results summary,.objectLinks,.kindFolder,.objectActions button,#attachments,.pictureCard .preview span,
+    .evEntry span,.sheetBody button,.studyGallery,.studyCard summary,.group,.atlasSheet small) {color:var(--ink)}
+  & #app :is(#impactReturn,#near,.workJump,.node .attachmentToggle,.attachmentRow .setCover,.attachmentRow .currentCover) {
+    background-color:var(--control);color:var(--ink);border-color:var(--line);
+  }
+  & #app #context button.danger {color:var(--warning)}
+  & #toast.objectReceipt {background:var(--panel);color:var(--ink);border-color:var(--line)}
+  & #app #offlineUpdates:not(:checked) {background-color:var(--control)}
+  & #dialog #fields .eraBadge {color:var(--accent)!important}
+}

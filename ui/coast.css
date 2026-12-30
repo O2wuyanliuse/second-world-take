@@ -1,0 +1,98 @@
+/* 归航 · Identity graphics are decorative. Text, focus and hit regions remain native. */
+#hero{background:#122a36 url(harbor.svg) 68% center/cover no-repeat;position:relative;isolation:isolate;
+ min-height:clamp(278px,24vw,365px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;overflow:hidden}
+#hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#07152270 5%,transparent 74%)}
+#hero h1{font-size:clamp(22px,2.9vw,42px);letter-spacing:.055em;text-shadow:0 1px 8px #14253960}
+#hero .actions{display:flex;gap:9px;max-width:64%;flex-wrap:wrap}
+#hero .actions button:not(.primary){background:#10252de6;border:1px solid #88b3b397;color:#edf9f6}
+#hero .actions button:not(.primary):hover{background:#244953}
+.cover{background-image:url(harbor.svg);background-size:cover;background-position:80% center}
+.eyebrow{letter-spacing:.28em}
+#quickClock{font-size:14px}
+#nodes .node.illustrated.poster{padding:12px 12px 8px;justify-content:flex-start;gap:3px}
+#nodes .node.illustrated.poster .preview{position:relative;order:-1;inset:auto;transform:none;align-self:center;flex:none;margin-bottom:4px}
+#nodes .node.illustrated.poster p{-webkit-line-clamp:1;white-space:nowrap;text-overflow:ellipsis;display:block}
+#nodes .node.illustrated.poster b{white-space:nowrap}
+#nodes .node.illustrated.poster .attachmentToggle{bottom:7px}
+body:has(#timeDock:not([hidden])) #toast:not(.objectReceipt){bottom:188px}
+@media(max-height:660px){body:has(#timeDock:not([hidden])) #toast:not(.objectReceipt){bottom:159px;padding:6px 10px}}
+#hint .logo{width:56px;height:56px}
+#hint h2{font-size:23px;letter-spacing:.06em}
+#firstUseGuide .guideButtons button{border-radius:10px}
+#firstUseGuide .guideButtons .clockStart{background:#233a3b;color:#bceee2;border:1px solid #37534e;order:-1}
+#helpTime{color:var(--accent)}
+.node[data-kind]{isolation:isolate}
+:root {--motif:url('motifs.svg#bay');--ink-scene:url('ink.svg#night')}
+:root[data-palette="羊皮卷"] {--ink-scene:url('ink.svg')}
+:root[data-palette="松林"] {--ink-scene:url('ink.svg#forest')}
+:root[data-palette="暮色"] {--ink-scene:url('ink.svg#violet')}
+#app[data-art=ink] #hero,#app[data-art=ink] .cover:not([style*="background-image"]) {
+  background:var(--desk) var(--ink-scene) 74% center/cover no-repeat;
+  filter:none!important;
+}
+#app[data-art=ink] #hero::before {
+  background:linear-gradient(90deg,var(--desk),color-mix(in srgb,var(--desk) 78%,transparent) 36%,transparent 70%);
+}
+#app[data-art=ink] #hero h1 {
+  font-family:KaiTi,"STKaiti",SimSun,serif;color:var(--ink);text-shadow:none;letter-spacing:.08em;
+}
+#app[data-art=ink] #hero .eyebrow {color:var(--accent)}
+#app[data-art=ink] #hero .dropHint {color:var(--ink)}
+#app[data-art=ink] .node b,#app[data-art=ink] .sheetHead b {font-family:KaiTi,"STKaiti",SimSun,serif}
+#app[data-art=ink] #plane:not(.far,.overview) .node[data-kind]:not(.pictureCard,.illustrated,.folded)::before {
+  mask:url(motifs.svg#bamboo) right bottom/contain no-repeat;
+  background:linear-gradient(90deg,#bc6151 14%,var(--accent) 15%);
+}
+
+:root[data-palette="松林"] {--motif:url('motifs.svg#pine')}
+:root[data-palette="暮色"] {--motif:url('motifs.svg#dusk')}
+:root[data-palette="羊皮卷"] {--motif:url('motifs.svg#vellum')}
+#plane:not(.far,.overview) .node[data-kind]:not(.pictureCard,.illustrated,.folded)::before {
+  content:"";position:absolute;bottom:3px;right:5px;width:112px;height:72px;
+  background:var(--motif) right bottom/contain no-repeat;opacity:.36;
+  mask-image:linear-gradient(110deg,transparent 4%,#000 86%);pointer-events:none;z-index:-1;
+}
+#plane:not(.far,.overview) .node[data-kind]:has(p:not(:empty))::before {opacity:.18}
+#plane:not(.far,.overview) .node[data-kind]:not(.pictureCard,.illustrated,.folded) small::before {
+  background:currentColor;mask:var(--stamp) center/contain no-repeat;width:15px;height:15px;border-radius:0;
+}
+.node[data-kind="设定"]{--stamp:url('marks.svg#mark0')}
+.node[data-kind="人物"]{--stamp:url('marks.svg#mark1')}
+.node[data-kind="地点"]{--stamp:url('marks.svg#mark2')}
+.node[data-kind="组织"]{--stamp:url('marks.svg#mark3')}
+.node[data-kind="事件"]{--stamp:url('marks.svg#mark4')}
+.node[data-kind="灵感"]{--stamp:url('marks.svg#mark5')}
+.node[data-kind="问题"]{--stamp:url('marks.svg#mark6')}
+.node[data-kind="通用对象"]{--stamp:url('marks.svg#mark7')}
+#app.plain .node[data-kind]::before{display:none}
+#app.plain #hero{background:var(--selected)}
+#app.plain .cover:not([style*="background-image"]){background:var(--panel);filter:none!important}
+.node p{color:#bcc7cb}
+.node:not(.chosen,.folded,.fixed,:hover){border-color:#41474d}
+.node.chosen .enterLocal,.node:hover .enterLocal{background:#284941;color:#d5ffef;border-color:#6db4a4}
+.node .enterLocal{font-size:12px;font-weight:600}
+.sheetHead{background:linear-gradient(99deg,#223d3e,#213138);gap:10px}
+.atlasSheet .sheetBody select{display:inline-block;width:100px;font-size:12px;padding:3px 5px;margin-left:8px}
+.atlasSheet .sheetBody:has(select,.atlasThumb+button+small+button) small{display:none}
+.sheetHead small{letter-spacing:.07em;color:#a7efdb}
+.worldSheet.timeSheet{border-color:#49776e}
+.timeSheet .sheetLine{font-variant-numeric:tabular-nums}
+.timeSheet .sheetLine.indexed{background:#24564d;box-shadow:inset 3px 0 #9defd8}
+#timeDock .bookTime{background:#24433d!important;color:var(--accent)!important}
+#dialog .historyStart{background:linear-gradient(116deg,#142830,#1c3538);border:1px solid #325258;border-radius:14px}
+#dialog .historyStart h2{font-size:25px;letter-spacing:.04em}
+#dialog .historyStart small{color:#98e0cc}
+#fields .seedFrame{background:#17272a;border-radius:10px;border:1px solid #365052;padding:12px}
+#fields .seedMeta .liveLabel{display:inline-flex;gap:6px;align-items:center;color:#a5edda;font-size:12px}
+.seedMeta .liveLabel::before{content:'';width:6px;height:6px;border-radius:100%;background:currentColor}
+#fields .seedMeta{flex-wrap:wrap}
+.seedMeta .seedInfo{flex:1}
+.seedHeader button{font-size:13px}
+#fields .mapPanel .regionStart{color:#b1efdb;background:#24463e}
+#fields .mapPath button{border:1px solid #3a5a54}
+#fields .mapPath button:first-child:not(.childJump)::before{content:'‹';font-size:15px}
+@media(max-width:1050px){#hero{background-position:67% center;padding:26px;min-height:244px}
+ #hero .actions{max-width:94%}#hero h1{margin:11px 0 22px}#hero .actions button{padding:8px 13px}}
+@media(max-height:660px){#fields .seedMeta{gap:4px}#fields .seedMeta .liveLabel{display:none}
+ #fields .seedFrame{padding:8px;gap:4px}.seedBody{height:calc(96vh - 232px)}
+ .seedRegion button{padding:4px 6px!important}#hero{min-height:205px}}

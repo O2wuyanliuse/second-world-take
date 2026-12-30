@@ -1,0 +1,138 @@
+/* First-use cues sit outside the canvas gesture surface. */
+#firstUseGuide {position:fixed;z-index:4;width:min(334px,90vw);background:#192627;border:1px solid #44685e;
+  border-radius:15px;padding:15px 17px;box-shadow:0 14px 36px #0006;color:#e6f3f1}
+#firstUseGuide strong {font-size:16px}
+#firstUseGuide small {float:right;color:var(--accent);font-variant-numeric:tabular-nums}
+#firstUseGuide p {font-size:14px;color:#cbd8d8;line-height:1.65;margin:7px 0 12px}
+#firstUseGuide[data-step=start] {background:none;border:none;box-shadow:none;padding:0;width:max-content}
+.guideButtons {display:flex;gap:3px;align-items:center;justify-content:center}
+.guideButtons button {padding:7px 10px;font-size:13px;color:#b8caca}
+.guideButtons .primary {color:#10221f;order:-1;margin-right:8px;padding:8px 16px}
+#firstUseGuide:not([data-step=start]) .primary {order:1;margin:0 0 0 auto}
+.guideTarget {outline:2px solid #96e3ca;outline-offset:3px}
+#hint {min-width:300px;color:#abb4ba}
+#hint h2 {font-size:22px;color:#ecf5f5;letter-spacing:.02em}
+#hint.guiding .logo {animation:firstBeat .85s ease-out 1}
+@keyframes firstBeat {50% {transform:scale(1.24)}}
+@media(prefers-reduced-motion:reduce) { #hint.guiding .logo {animation:none} }
+body:has(#reduceMotion:checked) #hint .logo {animation:none}
+#context {z-index:9}
+#context .contextCue {padding:7px 12px;border-bottom:1px solid var(--line);color:var(--accent)}
+#compose #submit {border-radius:11px;flex:none;padding:9px 14px;font-size:14px}
+#compose #quickType {width:105px;flex:none}
+#firstUseGuide {pointer-events:none}
+#firstUseGuide button {pointer-events:auto}
+#firstUseGuide.tight {width:207px;padding:10px}
+#firstUseGuide.tight strong {font-size:14px}
+#firstUseGuide.tight .guideButtons {gap:0;flex-wrap:wrap}
+#firstUseGuide.tight button {font-size:12px;padding:6px 5px}
+#firstUseGuide.tight p {font-size:13px}
+#toast.objectReceipt {bottom:auto;top:114px;left:14px;transform:none;max-width:min(30vw,420px);overflow-wrap:anywhere;
+  border-color:#527469;box-shadow:0 8px 28px #0007;color:#dcf4ed;padding:9px 14px}
+.node.historyMark {outline:3px solid #f2c987;outline-offset:4px;box-shadow:0 0 24px #e3bc6922}
+#edges .edge.historyMark,#edges .tag.historyMark rect {stroke:#f2c987;stroke-width:3}
+#edges .tag.historyMark text {fill:#ffe4b5}
+#dialog:has(.objectMore) {width:min(530px,94vw);padding:24px}
+#dialog:has(.objectMore[open]) {width:min(640px,94vw)}
+#form:has(.objectMore) {max-height:calc(95vh - 52px)}
+#form #fields:has(.objectMore) {margin-top:20px;gap:14px;padding-right:2px}
+#fields:has(.objectMore) label.nodeType {right:66px;top:22px;font-size:13px}
+#fields:has(.objectMore) .objectName input {font-size:16px}
+#fields:has(.objectMore) .nodeBody {order:0}
+#fields:has(.objectMore) .nodeBody textarea {height:clamp(80px,16vh,164px);min-height:78px}
+#fields:has(.objectMore) .characterNotes textarea {height:62px;min-height:54px}
+#fields:has(.objectMore) label {font-size:13px}
+#fields:has(.objectMore) :is(input,textarea,select) {font-size:14px}
+.objectMore {border-top:1px solid #383c40;padding-top:12px}
+.objectMore>summary {color:var(--accent);cursor:pointer;font-size:14px}
+.objectMore[open]>*+* {margin-top:12px}
+.objectMore>small {display:block;overflow-wrap:anywhere}
+.discardQuestion {display:flex;align-items:center;gap:6px;background:#302722;padding:10px;border-radius:12px;margin-top:12px}
+.discardQuestion span {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#inspector:not(.expanded) .inspectorBody {padding:12px 17px}
+#inspector:not(.expanded) .objectSummary p {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#inspector:not(.expanded) .objectSummary {display:block}
+#inspector:not(.expanded) .objectSummary small {display:block;line-height:1.6}
+#inspector:not(.expanded) .inspectorHeading {padding:10px 13px}
+.inspectorHeading,.objectActions {flex:none}
+#inspector .inspectEdit {background:var(--accent);color:#112920;font-weight:600}
+.objectActions {padding:6px 11px;display:flex;align-items:center;border-top:1px solid #ffffff12;gap:6px}
+.objectActions button {font-size:13px;padding:6px 8px}
+.objectActions .evEntry {background:none;color:#b6c3ce;display:block;text-overflow:ellipsis;overflow:hidden}
+.objectActions .evEntry span {display:none}
+.objectActions button:last-child {margin-left:auto}
+.objectMeta {display:flex;gap:6px;color:#b5c6cd;font-size:12px;align-items:center}
+.objectMeta span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#2b3136;padding:3px 8px;border-radius:6px}
+.objectMeta span:first-child {flex:none;color:#a6dfd4}
+.objectLinks {font-size:13px;color:#ccd6dc}
+#inspector:not(.expanded) .objectLinks div {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#inspector:not(.expanded) .objectLinks div:nth-child(n+4) {display:none}
+#inspector.expanded .objectLinks {overflow-wrap:anywhere}
+#inspector.narrow .inspectorHeading {flex-wrap:wrap;gap:5px;padding:6px 9px}
+#inspector.narrow .inspectorHeading h2 {flex-basis:65%}
+#inspector.narrow .inspectorHeading span {display:inline-block;max-width:32%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#inspector.narrow .inspectorHeading button:last-child {margin-left:auto}
+@media(max-width:1120px) {
+  #toolbar :is(#roundtrip,#discussion,#backup) {font-size:0;gap:0}
+  #toolbar #worldName {max-width:15vw}
+}
+@media(max-width:960px) {
+  #toolbar button {padding-inline:5px}
+  #toolbar #worldName {max-width:12vw}
+  #toolbar #saved {max-width:70px;overflow:hidden}
+  #compose {width:min(585px,calc(100% - 324px))}
+  #compose #submit {padding-inline:10px}
+  #compose #quickType {width:96px}
+  #firstUseGuide {width:288px}
+}
+@media(max-height:650px) {
+  #form #fields:has(.objectMore) {margin-top:12px;gap:8px}
+  #firstUseGuide {padding:10px 13px}
+  #firstUseGuide p {margin:4px 0 7px}
+}
+
+@media(max-height:850px) {
+  #form #fields:has(.objectMore[open]) {margin-top:10px;gap:6px}
+  .objectMore[open] {padding-top:6px}
+  .objectMore[open]>*+* {margin-top:6px}
+  #fields:has(.objectMore[open]) .nodeBody textarea[name=body] {min-height:98px;height:104px}
+  #fields:has(.objectMore[open]) .characterNotes textarea {min-height:48px;height:48px}
+  #fields:has(.objectMore[open]) .identityFields[open] summary {margin-bottom:3px}
+  #fields:has(.objectMore[open]) .typeFields {gap:5px}
+  #fields:has(.objectMore[open]) .uploadRow img {height:60px}
+  #fields:has(.objectMore[open]) .uploadRow {padding:4px}
+  #fields:has(.objectMore[open]) .imageUpload {gap:4px}
+}
+
+/* While another work surface is in use the tutorial must not intercept its controls. */
+#editor:has(:is(#timeDock,#studioPanel,#sidebar,#context):not([hidden])) #firstUseGuide {
+  visibility:hidden;pointer-events:none;
+}
+#editor:has(:is(#timeDock,#studioPanel,#sidebar,#context):not([hidden])) .guideTarget {outline:none}
+#editor #hint button {
+  pointer-events:auto;margin:12px 4px 0;color:var(--ink);background:var(--control);
+  border:1px solid var(--rim);font-size:14px;padding:8px 12px
+}
+#hintHelp {display:block;max-width:min(510px,64vw);margin:auto}
+#editor #hint button:enabled:hover {background:var(--hover)}
+#editor #firstUseGuide[data-step=start] {max-width:calc(100vw - 136px)}
+#firstUseGuide[data-step=start] .guideButtons {flex-wrap:wrap;gap:6px}
+#app #hero .actions {max-width:76%}
+#app #hero #startManuscript {display:inline-flex}
+#studioPanel .studioActions {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+#studioPanel .studioActions button {justify-content:center}
+#studioPanel {overflow:auto;scrollbar-width:thin}
+#studioPanel :is(.studioHead,.studioActions,input){flex:none}
+#studioPanel .studioList {min-height:90px}
+#toolbar #materials {font-size:14px;gap:6px}
+@media(max-width:960px) {
+  #toolbar #materials {font-size:13px}
+  #toolbar #materials .icon {display:none}
+  #toolbar #map {font-size:13px;gap:0}
+  #toolbar #map .icon {display:none}
+  #app #hero .actions {max-width:100%}
+  #app #hero .actions button {font-size:13px;padding:8px 10px}
+  #editor #hint h2 {font-size:20px}
+  #editor #hint {min-width:0;width:min(480px,70vw)}
+  #editor #hint .logo {width:44px;height:44px}
+}

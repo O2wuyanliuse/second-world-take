@@ -1,0 +1,122 @@
+import { readFileSync } from 'node:fs'
+import { randomUUID as uid } from 'node:crypto'
+import assert from 'node:assert/strict'
+import { drop } from './exchange.mjs'
+const [a,b]=JSON.parse(readFileSync('tests/t16.json','utf8'))
+const btn=(p,name)=>p.getByRole('button',{name,exact:true})
+const row=p=>p.locator('.sourceText section').filter({hasText:a.text})
+const rpc=(p,q)=>p.evaluate(payload=>window.request(payload),q)
+
+async function fresh(p) {
+  if (await p.isVisible('#editor')) await p.click('#home')
+  await p.setViewportSize({width:1280,height:800})
+  await p.click('#hero .create')
+  await p.fill('#fields input:not([type=file])','苇洲夜火 · 离线检索演练')
+  await p.click('#buttons .primary')
+  await p.click('#materials')
+  const file=(name,lines)=>({name,mimeType:'text/plain',buffer:Buffer.from(lines.join('\n'))})
+  await p.setInputFiles('.materials-bar input:not([webkitdirectory])',[
+    file('01-苇洲.txt',['暮色降临，芦苇摇动。',a.text,'陶弦收起雨伞。']),
+    file('02-潮台.txt',['云层压低。',b.text,'迟岚踏上归途。']),
+    file('03-旧录.txt',['鹤纹灯照亮回廊。','北岸人称简禾为夜鸟。'])])
+  await btn(p,'导入 3 份').click()
+  await p.waitForSelector('#dialog',{state:'hidden'})
+  await p.click('#materials')
+  await row(p).click()
+  await btn(p,'查找相似段落').click()
+  await p.locator('.simItem').first().waitFor()
+  await p.getByLabel('补充关键词').fill('鹤纹灯')
+  await p.locator('.simItem').filter({hasText:'旧录'}).click()
+  await p.waitForSelector('.simSide:last-child mark')
+  assert.equal(await p.locator('.simItem').count(),3)
+  assert.equal(await p.locator('.simSide:last-child .simFacts').innerText(),'尚无说法标注')
+  await p.screenshot({path:'build/t16-first.png'})
+  await btn(p,'限定范围').click()
+  await p.getByLabel('前后段').uncheck()
+  await btn(p,'保存本机查询').click()
+  await p.getByLabel('文件范围').selectOption({index:1})
+  await p.getByText('在已检索的范围内没有找到相关材料。',{exact:true}).waitFor()
+  await btn(p,'套用').click()
+  assert.equal(await p.locator('.simItem').count(),1)
+  await btn(p,'忘记').click()
+  await btn(p,'返回选段').click()
+  await p.click('#dismiss')
+}
+
+async function annotated(p,r) {
+  const {id,graph,view,revision}=structuredClone(r.get('change'))
+  for (const [i,x] of [a,b].entries()) {
+    const who=uid(),where=uid()
+    graph.nodes.push({id:who,title:x.actor,kind:'人物',body:'守夜人',details:{aliases:i?'':'夜鸟'}},
+      {id:where,title:x.where,kind:'地点',body:'灯火照到的地方'})
+    for (const [j,nodeId] of [who,where].entries()) graph.placements.push({nodeId,x:180+j*418,y:130+230*i})
+    graph.links.push({id:uid(),from:who,to:where,label:'代守'})
+    const ref=graph.sources.find(s=>s.path.includes(x.where))
+    const layer={kind:'角色发言',actor:x.actor,recorder:'作者填写'}
+    const evidence=[{source:ref.id,key:ref.key,direction:'相关',start:0,block:1,excerpt:x.text}]
+    const claim={id:uid(),node:who,text:x.text,layer,evidence}
+    if (!i) claim.decisions=[{text:x.text,action:'保留待议',note:'核实时间',layer,evidence}]
+    graph.claims.push(claim)
+  }
+  const updated=await rpc(p,{op:'change',id,graph,view,revision,token:-41})
+  assert.ok(updated.result,updated.error)
+  const archive=await rpc(p,{op:'testSearchDemo',id,token:-42})
+  assert.equal(archive.result,'2')
+  await drop(p,readFileSync('build/t16-demo.swt','base64'))
+  await p.waitForFunction(()=>document.getElementById('worldName').textContent.includes('恢复副本'))
+  await p.click('#materials')
+  await btn(p,'查看引用').click()
+  await p.locator('.evLine').filter({hasText:a.text}).click()
+  await btn(p,'查找相似段落').click()
+  await p.waitForSelector('.simWhy')
+  await btn(p,'清空选词').click()
+  await p.getByLabel('前后段').uncheck()
+  assert.equal(await p.locator('.simItem').count(),1)
+  assert.match(await p.innerText('.simWhy'),/同向关系 · 代守/)
+  assert.equal(await p.innerText('.simSide:last-child mark'),b.text)
+  await p.screenshot({path:'build/t16-relation.png'})
+  await p.getByLabel('排除词').fill('烽火')
+  await p.locator('.simResults p').waitFor()
+  await p.getByLabel('排除词').fill('')
+  await btn(p,'定位原文').click()
+  assert.equal(await p.innerText('.evActive mark'),b.text)
+  await btn(p,'返回对照').click()
+  await btn(p,'保存主题关联').click()
+  await p.getByLabel('比较维度').selectOption('谁承担')
+  await p.getByLabel('原段对照').fill(a.actor)
+  await p.getByLabel('命中段对照').fill(b.actor)
+  await p.getByLabel('对照主题').fill('轮值守夜')
+  await btn(p,'保存主题').click()
+  await p.waitForSelector('#dialog',{state:'hidden'})
+}
+
+export async function checkSearch(p,r) {
+  await fresh(p)
+  await annotated(p,r)
+  const w=r.get('change')
+  assert.equal(w.graph.claims.at(-1).evidence.length,2)
+  assert.match(w.graph.claims.at(-1).layer.reasoning,/谁承担.*简禾.*岑青/s)
+  assert.equal(w.graph.claims[0].decisions[0].note,'核实时间')
+  const archive=await rpc(p,{op:'testSearchDemo',id:w.id,token:-43})
+  assert.equal(archive.result,'3')
+  await p.click('#materials')
+  await row(p).click()
+  await btn(p,'查找相似段落').click()
+  await p.waitForSelector('.simWhy')
+  await p.setViewportSize({width:840,height:560})
+  await btn(p,'重建索引').click()
+  await p.waitForSelector('.simQuery button:last-child:enabled')
+  assert.match(await p.innerText('.simSide:last-child .simFacts'),/轮值守夜/)
+  assert.ok(await p.locator('dialog').evaluate(d=>d.scrollWidth<=d.clientWidth))
+  const after=await rpc(p,{op:'open',id:w.id,token:-44})
+  assert.deepEqual(after.result.graph,w.graph)
+  await p.screenshot({path:'build/t16-small.png'})
+  await btn(p,'加入画布').click()
+  await p.waitForSelector('#dialog',{state:'hidden'})
+  assert.equal(r.get('change').graph.nodes.at(-1).body,b.text)
+  await p.click('#undo')
+  await p.waitForSelector('#redo:enabled')
+  assert.deepEqual(r.get('undo').graph,w.graph)
+  await p.setViewportSize({width:1280,height:800})
+  console.log('PASS T16 first import, relation, exclusions, locate, topic, decision, rebuild and narrow window')
+}

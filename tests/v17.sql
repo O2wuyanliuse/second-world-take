@@ -1,0 +1,10 @@
+PRAGMA user_version=17;
+CREATE TABLE worlds( id TEXT PRIMARY KEY, rev INTEGER, pos INTEGER, last INTEGER, archived INTEGER, view TEXT, changed INTEGER, saved INTEGER, edits INTEGER);
+INSERT INTO worlds VALUES('92b34b78-53a2-4a72-a10e-65df6982ea23',1,0,0,0,'{"draft":"","trail":[],"x":0,"y":0,"zoom":1,"canvasId":"root","selected":"","others":[],"panel":false}',63934168514031,63934168514042,0);
+CREATE TABLE timeline( id TEXT, pos INTEGER, state TEXT, PRIMARY KEY(id,pos));
+INSERT INTO timeline VALUES('92b34b78-53a2-4a72-a10e-65df6982ea23',0,'{"name":"虚构双港","nodes":[],"placements":[],"links":[],"records":[],"sources":[],"claims":[],"candidates":[],"bin":{"nodes":[],"placements":[],"records":[],"claims":[],"groups":[],"links":[],"separate":[]},"maps":[]}');
+CREATE TABLE points( id TEXT, seq INTEGER PRIMARY KEY, label TEXT, state TEXT, view TEXT);
+INSERT INTO points VALUES('92b34b78-53a2-4a72-a10e-65df6982ea23',1,'2026-12-29 11:15:14 · 手动保存','{"name":"虚构双港","nodes":[],"placements":[],"links":[],"records":[],"sources":[],"claims":[],"candidates":[],"bin":{"nodes":[],"placements":[],"records":[],"claims":[],"groups":[],"links":[],"separate":[]},"maps":[]}','{"draft":"","trail":[],"x":0,"y":0,"zoom":1,"canvasId":"root","selected":"","others":[],"panel":false}');
+CREATE TABLE current_edges( id TEXT, edge TEXT, data TEXT, PRIMARY KEY(id,edge));
+CREATE TABLE images(id TEXT, hash TEXT, original TEXT NOT NULL, thumb TEXT NOT NULL, PRIMARY KEY(id,hash));
+CREATE TABLE sources(id TEXT, ref TEXT, data TEXT NOT NULL, PRIMARY KEY(id,ref));

@@ -1,0 +1,110 @@
+/* Use the same header and modal surfaces as the canvas. Leave the home screen uncluttered. */
+#app:has(#editor:not([hidden])) #assistHub {margin-left:3px}
+#dialog:has(.workPanel) {width:min(870px,95vw);max-height:94vh;padding:20px 24px}
+#dialog:has(.workEdit) {width:min(670px,95vw)}
+#form:has(.workPanel) {display:flex;flex-direction:column;max-height:calc(94vh - 44px)}
+#fields:has(.workPanel) {display:block;min-height:0;overflow:auto}
+.workPanel h3 {font-size:17px;margin:0;line-height:1.45}
+.workPanel small,#form:has(.workPanel) footer small {color:#b4c3c7;font-size:13px}
+#form:has(.workPanel) footer small {margin-right:auto;min-width:0;overflow-wrap:anywhere}
+.workLayout {height:clamp(265px,calc(94vh - 182px),520px);display:grid;grid-template-columns:minmax(150px,24%) minmax(0,1fr);
+  border:1px solid #384145;border-radius:13px;overflow:hidden;background:#191c20}
+.workNav,.workMain,.workList,.workEdit,.workVersion {display:flex;flex-direction:column;gap:10px}
+.workNav,.workMain,.workList {min-height:0;overflow:auto;scrollbar-width:thin}
+.workNav {padding:14px 10px;gap:4px;background:#17191c;border-right:1px solid #333c3f}
+.workNav small {padding:2px 10px 10px}
+#fields .workNav button {display:block;flex:none;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fields .workNav button:not([aria-pressed]) {color:var(--accent);background:none}
+#fields .workNav .detachWorld {margin-top:auto;border-top:1px solid #384145;border-radius:0;padding-top:13px}
+#fields .workPanel button[aria-pressed=true] {background:#24423e;color:var(--accent)}
+.workMain {padding:16px;min-width:0}
+.workHead,.workTabs,.workActions {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.workHead {flex-wrap:nowrap}
+.workHead h3 {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.workHead small {white-space:nowrap;color:#b4d6cf}
+#fields .workHead button {margin-left:auto;white-space:nowrap}
+#fields .workMain button {font-size:13px;padding:7px 11px}
+#fields .workMain input {padding:8px 12px}
+.workList {flex:1;min-height:112px;padding-right:4px}
+.workList>p {margin:auto;text-align:center}
+.workCard {border-radius:11px;border:1px solid #354045;background:#23282d;padding:14px}
+.workCard:has(details[open]) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.workCard:has(details[open])>.workVersion {padding:10px 0}
+.workCard:has(details[open])>.workActions {grid-column:1/-1}
+.workCard details[open] {padding:0}
+.workCard details[open] summary {color:#f0c58a}
+.workCard details[open] .workVersion small:first-child {color:#f0c58a}
+.workVersion {gap:6px}
+.workVersion strong {font-size:16px}
+.workVersion small:first-child {color:#98daca}
+#fields .workVersion p {line-height:1.65;white-space:pre-wrap;user-select:text}
+.workActions {margin-top:12px;justify-content:flex-end}
+.workPanel summary {cursor:pointer;color:var(--accent);font-size:13px}
+.workPanel details {padding-top:9px}
+.workPanel details[open]>:last-child {margin-top:10px}
+.workPanel .workCard details[open]>.workVersion {margin-top:5px;padding:8px 10px}
+.workEdit {padding:2px 8px;max-width:620px;margin:auto;gap:14px}
+.workEdit .workVersion,.workCard details[open] .workVersion {padding:13px;background:#171c20;border-radius:9px}
+.workPair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#fields .workEdit .workGrant {display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px;background:#191e22;border-radius:8px}
+.workGrant input {width:17px;height:17px;accent-color:var(--accent);flex:none}
+@media(max-height:660px) {
+  #dialog:has(.workPanel) {padding:12px 17px}
+  #form:has(.workPanel) {max-height:calc(94vh - 28px)}
+  #form:has(.workPanel) :is(#fields,footer) {margin-top:8px}
+  .workLayout {height:calc(94vh - 144px)}
+  .workMain,.workCard {padding:10px}
+  .workMain,.workEdit,.workList {gap:7px}
+  #fields .workEdit textarea {min-height:86px}
+  #fields .workEdit input {padding:7px}
+}
+
+.reuseOptions,.reuseFields {display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+#fields .reuseOptions button {display:grid;grid-template-columns:92px 1fr;align-items:center;text-align:left;padding:10px 14px}
+#fields .reuseOptions button[aria-pressed=true] {box-shadow:inset 0 0 0 1px #72c6b7;background:#1b3936}
+#fields .reuseOptions button[aria-pressed=true] small {color:#d1f2ea}
+.reuseOptions strong {font-size:14px}
+.workEdit:has(.reuseOptions)>.workVersion p {max-height:116px;overflow:auto}
+.workCard details[open] .workVersion+.workVersion {border-top:1px solid #465552;margin-top:4px}
+.workCard>p,.workCard>small {margin-top:8px;grid-column:1/-1}
+.workCard:has(details[open])>details {grid-column:2;grid-row:1/span 2}
+.workCard:has(details[open])>p,.workCard:has(details[open])>small {grid-column:1}
+@media(max-height:660px) {
+  #fields .reuseOptions button {padding:6px 12px}
+  .workEdit:has(.reuseOptions)>.workVersion {padding:8px 12px}
+  .workEdit:has(.reuseOptions)>.workVersion p {max-height:54px}
+}
+
+#fusion {background:#18262ee0;border:1px solid #778c9859}
+#dialog:has(.fusionPanel) {width:min(850px,96vw);max-height:94vh;padding:18px 22px}
+#form:has(.fusionPanel) {display:flex;flex-direction:column;max-height:calc(94vh - 40px)}
+#fields:has(.fusionPanel) {display:block;overflow:auto;min-height:0}
+#form:has(.fusionPanel) footer small {margin-right:auto;color:var(--accent);font-size:13px}
+.fusionPanel,.fusionSide,.fusionText,.originColumn,.originRef,.originTarget {display:flex;flex-direction:column;min-width:0;gap:9px}
+.fusionPanel {gap:14px}
+.fusionPanel small {color:#b6c8cc;font-size:13px}
+.fusionSides,.originRow {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.fusionItems {height:clamp(136px,calc(90vh - 298px),354px);overflow:auto;background:#181c20;
+  padding:8px;border:1px solid #384246;border-radius:12px;scrollbar-width:thin}
+.fusionItems>b {display:block;padding:6px;color:var(--accent)}
+#fields .fusionItems p {padding:6px;border-top:1px solid #333c40}
+#fields .fusionChoice {display:flex;align-items:center;padding:10px;gap:13px;border-radius:9px;cursor:pointer}
+#fields .fusionChoice:hover {background:#232a2d}
+#fields .fusionChoice:has(:checked) {background:#203a36;color:var(--accent)}
+.fusionChoice input {width:17px;height:17px;flex:none;accent-color:var(--accent)}
+.fusionText {gap:2px}
+.fusionText span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:#c0c6ca}
+.originRow {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;border-top:1px solid #41454a;padding:12px 0}
+.originRow>span {color:var(--accent);font-size:26px}
+.originRef,.originTarget {border:1px solid #354145;background:#1a1e22;border-radius:10px;padding:10px 14px;gap:3px}
+.originTarget {background:#1d3431;border-color:#385654}
+#fields .originTarget button {align-self:start;color:var(--accent);padding:5px 10px;margin-top:6px}
+
+#inspector .workJump {max-width:100%;display:block;overflow:hidden;text-overflow:ellipsis;text-align:left;
+  color:var(--accent);background:#263b37;font-size:13px;padding:6px 10px}
+.workCard.workFocus {border-color:var(--accent)}
+.workCard .canvasSource {display:block;color:#b1d9cf;margin-top:9px}
+#fields .workCard .workActions .primary {margin-right:auto}
+#fields .workPair>.workVersion {min-width:0;overflow-wrap:anywhere}
+#form:has(.workEdit) footer {flex-wrap:wrap}
+@media(max-width:960px) {#fields .workMain .workActions button {font-size:12px;padding:6px 8px}}

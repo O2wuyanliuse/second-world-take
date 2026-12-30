@@ -1,0 +1,206 @@
+import assert from 'node:assert/strict'
+import {createHash,randomUUID} from 'node:crypto'
+import {writeFileSync} from 'node:fs'
+import {drop} from './exchange.mjs'
+import {nextPlan,impacts,branchOf,batchPoints} from '../ui/branches.js'
+
+const btn = (p,name) => p.getByRole('button',{name,exact:true})
+const node = (p,title) => p.locator('.node').filter({has:p.locator('b').filter({hasText:title})}).first()
+const shot = (p,id) => p.screenshot({path:'build/t19-'+id+'.png'})
+const steady = p => p.waitForFunction(() => !document.querySelector('#plane').getAnimations().length &&
+  document.querySelector('#saved').textContent === '已保存')
+const closeDialog = async p => {
+  await p.waitForFunction(()=>!document.querySelector('#dialog').open || document.querySelector('#formError').textContent)
+  if (await p.isVisible('#dialog')) throw Error(await p.textContent('#formError'))
+  await steady(p)
+}
+function fixture() {
+  const nodes = ['北岬港','冬季航线'].map((title,i) => ({id:randomUUID(),title,kind:i?'设定':'地点',
+    body:i?'沿岸每三日一班。':'港内存粮可用两周。'}))
+  const g = {name:'T19 · 封港三十天',nodes,links:[{id:randomUUID(),label:'始发',from:nodes[0].id,to:nodes[1].id}],
+    placements:nodes.map((n,i) => ({nodeId:n.id,canvasId:'root',x:i*370-185,y:-145}))}
+  const view = {canvasId:'root',x:0,y:0,zoom:1,selected:'',others:[],trail:[],draft:''}
+  const data=Buffer.from(JSON.stringify({format:11,states:[g],cursor:0,points:[],view,documents:[]}))
+  const bytes=Buffer.concat([createHash('sha256').update(data).digest(),data])
+  writeFileSync('build/t19-start.swt',bytes)
+  return bytes.toString('base64')
+}
+
+async function createBatch(p) {
+  if (await p.isVisible('#editor')) await p.click('#home')
+  await p.setViewportSize({width:1440,height:900})
+  await drop(p,fixture(),'#hero')
+  await node(p,'北岬港').click()
+  await node(p,'冬季航线').click({modifiers:['Shift']})
+  await p.click('#branchAction')
+  await p.getByLabel('推演要求',{exact:true}).fill('假设北岬港封港三十天，保留哪些应对方向？')
+  await p.locator('.brInputs select').nth(1).selectOption('灵感')
+  await btn(p,'＋ 添加方向').click()
+  const titles = p.getByLabel('候选标题')
+  for (const [i,name] of ['转运粮船','外海绕航','临时减班'].entries()) await titles.nth(i).fill(name)
+  await p.locator('.brEntry textarea').first().fill('借用邻港小船分批接驳。')
+  await p.locator('.brEntry summary').first().click()
+  await p.getByLabel('依据',{exact:true}).first().fill('邻港尚有两艘浅吃水船。')
+  await p.getByLabel('留白 · 尚未确定').first().fill('船长是否愿意接单？')
+  await p.locator('.brEntry summary').first().click()
+  await p.locator('.brList').evaluate(e => {e.scrollTop=0})
+  await shot(p,'01-create')
+  await btn(p,'作为临时项放到画布').click()
+  await closeDialog(p)
+  await p.waitForSelector('.brCard')
+  assert.equal(await p.locator('.brCard').count(),3)
+  assert.equal(await p.locator('.group').count(),1)
+  assert.equal(await p.locator('#branchPaths path').count(),4)
+  await shot(p,'02-siblings')
+}
+
+async function detach(p) {
+  const card = node(p,'转运粮船')
+  await card.hover()
+  const r = await card.locator('.detach').boundingBox()
+  const x=r.x+r.width/2,y=r.y+r.height/2
+  await p.mouse.move(x,y)
+  await p.mouse.down()
+  await p.mouse.move(x-140,y+200,{steps:12})
+  await p.mouse.up()
+  await p.waitForFunction(() => document.querySelectorAll('.node .detach').length===2)
+  await steady(p)
+  assert.equal(await card.locator('.detach').count(),0)
+  assert.equal(await p.locator('.group').count(),1)
+}
+
+async function openBranch(p,title) {
+  await node(p,title).click()
+  await p.click('#branchAction')
+  await p.waitForSelector('.brDetails')
+}
+
+async function retry(p,read,head) {
+  await openBranch(p,'转运粮船')
+  await btn(p,'重新推演').click()
+  await p.getByLabel('输入条件').selectOption('最新条件')
+  assert.equal(await p.locator('.brInputs details').count(),2)
+  await p.getByLabel('输入条件').selectOption('原条件')
+  await p.getByLabel('候选标题').first().fill('隔夜接驳')
+  await btn(p,'作为临时项放到画布').click()
+  await p.waitForSelector('#formError:text("请给每个方向填写标题")')
+  assert.equal(read().nodes.length,5)
+  const exit = btn(p.locator('#buttons'),'取消')
+  p.once('dialog',d=>d.dismiss())
+  await exit.click()
+  assert.equal(await p.getByLabel('候选标题').first().inputValue(),'隔夜接驳')
+  p.once('dialog',d=>d.accept())
+  await exit.click()
+  await btn(p,'重新推演').click()
+  await p.getByLabel('记录者或助手名称').fill('作者复核')
+  await p.getByLabel('追加要求（可选）').fill('另考虑强风。')
+  await p.getByLabel('候选标题').first().fill('延后接驳')
+  await p.getByLabel('候选标题').last().fill('仓库配给')
+  await btn(p,'作为临时项放到画布').click()
+  await closeDialog(p)
+  const g=read()
+  const repeat=g.records.at(-1)
+  assert.deepEqual(repeat.inputs,head.inputs)
+  assert.equal(repeat.branch.family,head.branch.family)
+  assert.notEqual(repeat.branch.batch,head.branch.batch)
+  assert.equal(repeat.branch.author,'作者复核')
+  assert.equal(g.records.length,5)
+  assert.equal(g.links.length,1)
+  assert.deepEqual(g.records[0],head)
+  await p.click('#focus')
+  await steady(p)
+}
+
+async function downstream(p,read,head) {
+  await openBranch(p,'转运粮船')
+  await btn(p,'继续推演').click()
+  await p.getByLabel('候选标题').fill('接驳清单')
+  await p.getByLabel('推演要求',{exact:true}).fill('第一批由谁接船？')
+  await btn(p,'作为临时项放到画布').click()
+  await closeDialog(p)
+  const child=read().records.at(-1)
+  assert.equal(child.inputs[0].node.id,head.target)
+  assert.equal(child.inputs.length,1)
+  assert.notEqual(child.branch.family,head.branch.family)
+  assert.equal(impacts(read(),head.target).length,1)
+  await p.click('#focus')
+  await steady(p)
+  await openBranch(p,'转运粮船')
+  await shot(p,'03-actions')
+  await btn(p,'修改当前设定').click()
+  await p.waitForSelector('.brChange')
+  assert.match(await p.innerText('.brChange'),/接驳清单/)
+  await p.fill('[name=body]','改由邻港的两艘粮船轮班接驳。')
+  await p.locator('.brChange').scrollIntoViewIfNeeded()
+  await shot(p,'04-impact')
+  await btn(p,'保存为新修订').click()
+  await closeDialog(p)
+  const r=branchOf(read(),head.target)
+  assert.equal(r.branch.versions.length,2)
+  assert.equal(r.branch.versions[0].content.body,'借用邻港小船分批接驳。')
+  assert.match(r.branch.versions[1].content.body,/轮班/)
+  assert.deepEqual(read().records.at(-1),child)
+  await p.click('#undo')
+  await p.waitForSelector('#redo:enabled')
+  await p.click('#redo')
+  await p.waitForSelector('#redo:disabled')
+  await steady(p)
+}
+
+export async function checkBranches(p,replies,seed=false) {
+  const read=()=>replies.get('change').graph
+  await createBatch(p)
+  const head=read().records[0]
+  assert.equal(head.inputs[1].role,'灵感')
+  assert.equal(impacts(read(),head.inputs[1].node.id).filter(i=>!i.soft).length,0)
+  assert.equal(head.branch.versions[0].open,'船长是否愿意接单？')
+  if (seed) {
+    const w=replies.get('change')
+    const data=Buffer.from(JSON.stringify({format:12,states:[w.graph],cursor:0,points:[],view:w.view,documents:[]}))
+    writeFileSync('build/t19-demo.swt',Buffer.concat([createHash('sha256').update(data).digest(),data]))
+    await p.evaluate(id => window.request({op:'contextJson',id,content:'{}',token:-887}),replies.get('change').id)
+    writeFileSync('build/t19-db.txt',replies.get('contextJson').replace(/\.json$/,''))
+    console.log('PASS prefilled isolated T19 demo')
+    return
+  }
+  await detach(p)
+  assert.equal(read().placements.find(item=>item.nodeId===head.target).groupId,null)
+  await retry(p,read,head)
+  await downstream(p,read,head)
+  await p.locator('.group').filter({hasText:head.branch.batch.slice(0,6).toUpperCase()}).locator('button').click()
+  await p.waitForSelector('.folded')
+  await steady(p)
+  assert.ok(await node(p,'接驳清单').isVisible())
+  assert.ok(await node(p,'延后接驳').isVisible())
+  assert.equal(await p.locator('#branchPaths path').count(),9)
+  await shot(p,'05-folded')
+  await p.click('#home')
+  await p.locator('.tile button').filter({hasText:'T19 · 封港三十天'}).first().click()
+  await p.waitForSelector('.folded')
+  await openBranch(p,'转运粮船')
+  await p.locator('.brHistory summary').last().click()
+  assert.match(await p.innerText('.brHistory'),/借用邻港/)
+  assert.match(await p.innerText('.brHistory'),/第 2 版/)
+  await shot(p,'06-replay')
+  await btn(p,'采纳当前方向').click()
+  await closeDialog(p)
+  assert.equal(branchOf(read(),head.target).branch.versions.at(-1).status,'已采纳')
+  assert.equal(read().nodes.length,8)
+  const w=structuredClone(replies.get('change'))
+  w.graph.nodes[0].title='新港'
+  assert.equal(nextPlan(w,head,'最新条件').inputs[0].node.title,'新港')
+  assert.equal(nextPlan(w,head,'原条件').inputs[0].node.title,'北岬港')
+  w.graph.nodes.shift()
+  assert.throws(()=>nextPlan(w,head,'最新条件'))
+  assert.equal(nextPlan(w,head,'原条件').inputs[0].node.title,'北岬港')
+  assert.equal(batchPoints([],3,{x:0,y:0},false).length,3)
+  await p.setViewportSize({width:840,height:570})
+  await openBranch(p,'转运粮船')
+  await btn(p,'继续推演').click()
+  assert.ok(await p.locator('#dialog').evaluate(d => d.scrollWidth <= d.clientWidth+1))
+  await p.keyboard.press('Escape')
+  await closeDialog(p)
+  await p.setViewportSize({width:1440,height:900})
+  console.log('PASS T19 siblings, detach, retry/cancel, fresh vs frozen, continuation, impact, undo/redo, fold, reopen and replay')
+  await p.reload()
+}
